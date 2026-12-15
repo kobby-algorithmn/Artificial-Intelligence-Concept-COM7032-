@@ -1,0 +1,31 @@
+digraph G { rankdir=TB; nodesep=0.5; ranksep=0.62; node [shape=box, style="rounded,filled", fontname="Inter", fontsize=11, margin="0.11,0.06", color="#c3c2b7"]; edge [fontname="Inter", fontsize=9, color="#52514e", fontcolor="#52514e", arrowsize=0.7];
+"Topic" [fillcolor="#e3eefc"];
+"KnowledgeComponent" [fillcolor="#e3eefc"];
+"Formula" [fillcolor="#e3eefc"];
+"PhysicalQuantity" [fillcolor="#e3eefc"];
+"Unit" [fillcolor="#e3eefc"];
+"ScaledUnit" [fillcolor="#e3eefc"];
+"Misconception" [fillcolor="#e3eefc"];
+"LearningResource" [fillcolor="#fde8de"];
+"Learner" [fillcolor="#dcf3ea"];
+"MasteryState" [fillcolor="#dcf3ea"];
+"KnowledgeComponent" -> "Topic" [label="belongsToTopic (F)"];
+"KnowledgeComponent" -> "KnowledgeComponent" [label="hasDirectPrerequisite (asym., irrefl.)
+⊑ hasPrerequisite (transitive)"];
+"KnowledgeComponent" -> "Formula" [label="hasFormula
+⊒ hasKeyFormula (F)"];
+"KnowledgeComponent" -> "LearningResource" [label="hasLearningResource"];
+"Formula" -> "PhysicalQuantity" [label="definesQuantity (F)
+involvesQuantity"];
+"PhysicalQuantity" -> "Unit" [label="hasSIUnit (F)"];
+"PhysicalQuantity" -> "ScaledUnit" [label="hasAlternativeUnit"];
+"PhysicalQuantity" -> "PhysicalQuantity" [label="isCommonlyConfusedWith"];
+"ScaledUnit" -> "Unit" [label="isScaledFormOf (F)"];
+"Misconception" -> "KnowledgeComponent" [label="concernsConcept"];
+"MasteryState" -> "Learner" [label="ofLearner (F)"];
+"MasteryState" -> "KnowledgeComponent" [label="aboutConcept (F)"];
+"Misconception" -> "KnowledgeComponent" [label="mayAffectConcept
+(SWRL rule R2)", style=dashed, color="#eb6834", fontcolor="#a3401a"];
+"Learner" -> "KnowledgeComponent" [label="hasMastered
+(SWRL rule R1)", style=dashed, color="#eb6834", fontcolor="#a3401a"];
+}

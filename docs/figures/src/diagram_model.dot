@@ -1,0 +1,20 @@
+digraph G { rankdir=TB; nodesep=0.3; ranksep=0.42; node [shape=box, style="rounded,filled", fontname="Inter", fontsize=10.5, margin="0.09,0.04", color="#c3c2b7", fillcolor="#fde8de"]; edge [fontname="Inter", fontsize=9, color="#52514e", fontcolor="#52514e", arrowsize=0.7];
+"NumericProblem";
+"Diagram" [shape=record, label="{Diagram|depictsBody\lhasSurfaceAngleExpression\l}"];
+"ForceArrow" [shape=record, label="{ForceArrow|hasAngleMarkerText\lhasDirectionExpression\lhasLabelText\lhasMagnitudeExpression\lisDrawnTowardsBody\lisMeasuredFromSurface\l}"];
+"DiagramLabel" [shape=record, label="{DiagramLabel|hasLabelSlot\lhasLabelText\l}"];
+"DiagramLayout"; "FreeBodyDiagram"; "SituationSketch";
+"kinds" [label="7 disjoint subclasses:\lAppliedForceArrow\lDrivingForceArrow\lFrictionArrow (⊒ BrakingForceArrow)\lNormalReactionArrow\lResistiveForceArrow\lTensionArrow\lWeightArrow\l", fontsize=9.5];
+"NumericProblem" -> "Diagram" [label=" hasDiagram (F, IF)"];
+"FreeBodyDiagram" -> "ForceArrow" [label=" showsForce (IF)"];
+"Diagram" -> "DiagramLabel" [label=" hasDiagramLabel (IF)"];
+"Diagram" -> "DiagramLayout" [label=" hasLayout (F)"];
+"Diagram" -> "FreeBodyDiagram" [dir=back, arrowtail=empty, color="#8a93a3"]; "Diagram" -> "SituationSketch" [dir=back, arrowtail=empty, color="#8a93a3"];
+"ForceArrow" -> "kinds" [dir=back, arrowtail=empty, color="#8a93a3"];
+{ rank=same; "FreeBodyDiagram"; "SituationSketch"; "DiagramLabel"; "DiagramLayout"; }
+"FrictionProblem" [label="FrictionProblem\n≡ NumericProblem ⊓\n∃hasDiagram.(∃showsForce.FrictionArrow)", peripheries=2, color="#2a78d6", fontsize=9.5];
+"NumericProblem" -> "FrictionProblem" [dir=back, arrowtail=empty, color="#8a93a3"];
+"InclinedPlaneProblem" [label="InclinedPlaneProblem\n≡ NumericProblem ⊓\n∃hasDiagram.(∃hasSurfaceAngleExpression.string)", peripheries=2, color="#2a78d6", fontsize=9.5];
+"NumericProblem" -> "InclinedPlaneProblem" [dir=back, arrowtail=empty, color="#8a93a3"];
+{ rank=same; "Diagram"; "FrictionProblem"; "InclinedPlaneProblem"; }
+}

@@ -1,0 +1,18 @@
+digraph G { rankdir=TB; nodesep=0.45; ranksep=0.42; fontname="Inter";
+      node [shape=box, style="rounded,filled", fillcolor=white, fontname="Inter", fontsize=11, margin="0.13,0.08", color="#c3c2b7"];
+      edge [fontname="Inter", fontsize=9, color="#52514e", fontcolor="#52514e", arrowsize=0.7];
+      browser [label=<<b>Learner's browser</b><br/><font point-size="9" color="#52514e">no installation; no learner data stored locally</font>>];
+      proxy [label=<<b>Reverse proxy</b><br/><font point-size="9" color="#52514e">TLS termination, rate limiting</font>>];
+      subgraph cluster_c { label="Container, non-root user"; labeljust=l; fontsize=9.5; fontcolor="#898781"; color="#e1e0d9"; style=rounded;
+        app [label=<<b>Streamlit server process</b><br/><font point-size="9" color="#52514e">one shared read-only knowledge base;<br/>learner state held per session</font>>, fillcolor="#e3eefc"];
+        cache [label=<<b>Ontology and inference cache</b><br/><font point-size="9" color="#52514e">baked into the image at build time</font>>, shape=cylinder];
+      }
+      build [label=<<b>Build stage</b><br/><font point-size="9" color="#52514e">HermiT (Java) reasons once; the test suite<br/>and the OWL API check gate the build</font>>, fillcolor="#fde8de"];
+      volume [label=<<b>Data volume</b><br/><font point-size="9" color="#52514e">SQLite file:<br/>pseudonymous learner records</font>>, shape=cylinder, fillcolor="#dcf3ea"];
+      llm [label=<<b>Language-model provider</b><br/><font point-size="9" color="#52514e">optional; API key held in<br/>an environment variable</font>>, style="rounded,dashed", color="#898781"];
+      browser -> proxy [label="  HTTPS", dir=both]; proxy -> app [label="  HTTP / WebSocket", dir=both];
+      app -> cache [label="  load at start"]; build -> cache [label="  writes"];
+      app -> volume [label="  SQL with bound parameters", dir=both];
+      app -> llm [style=dashed, label="  HTTPS: question and ontology facts,\l  never the answer\l"];
+      {rank=same; app; cache;} {rank=same; volume; llm;}
+    }

@@ -1,0 +1,182 @@
+2026-12-14 06:03:06.885 [main] INFO  Launcher    ********************************************************************************
+2026-12-14 06:03:06.885 [main] INFO  Launcher    **                                  Protege                                   **
+2026-12-14 06:03:06.891 [main] INFO  Launcher    ********************************************************************************
+2026-12-14 06:03:06.891 [main] INFO  Launcher    
+2026-12-14 06:03:06.892 [main] INFO  Launcher    ----------------- Initialising and Starting the OSGi Framework -----------------
+2026-12-14 06:03:06.892 [main] INFO  Launcher    FrameworkFactory Class: org.apache.felix.framework.FrameworkFactory
+2026-12-14 06:03:06.893 [main] INFO  Launcher    
+2026-12-14 06:03:07.420 [main] INFO  Launcher    The OSGi framework has been initialised
+2026-12-14 06:03:19.824 [main] INFO  Launcher    ------------------------------- Starting Bundles -------------------------------
+2026-12-14 06:03:19.833 [main] INFO  Launcher    Starting bundle org.protege.common
+2026-12-14 06:03:19.839 [main] INFO  Launcher    Starting bundle org.eclipse.equinox.supplement
+2026-12-14 06:03:19.848 [main] INFO  Launcher    Starting bundle org.eclipse.equinox.common
+2026-12-14 06:03:19.856 [main] INFO  Launcher    Starting bundle org.eclipse.equinox.registry
+2026-12-14 06:03:19.860 [main] INFO  Launcher    Starting bundle org.protege.editor.core.application
+2026-12-14 06:03:19.865 [main] INFO  Launcher    Starting bundle com.google.guava
+2026-12-14 06:03:19.871 [main] INFO  Launcher    Starting bundle org.glassfish.pfl.pfl-dynamic
+2026-12-14 06:03:19.871 [main] INFO  Launcher    Starting bundle org.eclipse.equinox.registry
+2026-12-14 06:03:19.871 [main] INFO  Launcher    Starting bundle jul.to.slf4j
+2026-12-14 06:03:19.881 [main] INFO  Launcher    Starting bundle org.semanticweb.owl.owlapi
+2026-12-14 06:03:19.881 [main] INFO  Launcher    Starting bundle org.objectweb.asm.util
+2026-12-14 06:03:19.889 [main] INFO  Launcher    Starting bundle org.glassfish.external.management-api
+2026-12-14 06:03:19.889 [main] INFO  Launcher    Starting bundle jaxb-api
+2026-12-14 06:03:19.889 [main] INFO  Launcher    Starting bundle org.protege.common
+2026-12-14 06:03:19.897 [main] INFO  Launcher    Starting bundle org.protege.editor.owl
+2026-12-14 06:03:19.902 [main] INFO  Launcher    Starting bundle org.eclipse.jgit
+2026-12-14 06:03:19.906 [main] INFO  Launcher    Starting bundle ch.qos.logback.classic
+2026-12-14 06:03:19.908 [main] INFO  Launcher    Starting bundle slf4j.api
+2026-12-14 06:03:19.908 [main] INFO  Launcher    Starting bundle ch.qos.logback.core
+2026-12-14 06:03:19.919 [main] INFO  Launcher    Starting bundle org.objectweb.asm.tree.analysis
+2026-12-14 06:03:19.919 [main] INFO  Launcher    Starting bundle org.eclipse.equinox.supplement
+2026-12-14 06:03:19.923 [main] INFO  Launcher    Starting bundle org.objectweb.asm
+2026-12-14 06:03:19.929 [main] INFO  Launcher    Starting bundle org.jsr-305
+2026-12-14 06:03:19.931 [main] INFO  Launcher    Starting bundle org.apache.servicemix.bundles.javax-inject
+2026-12-14 06:03:19.938 [main] INFO  Launcher    Starting bundle org.glassfish.corba.glassfish-corba-omgapi
+2026-12-14 06:03:19.938 [main] INFO  Launcher    Starting bundle org.glassfish.pfl.pfl-basic
+2026-12-14 06:03:19.950 [main] INFO  Launcher    Starting bundle com.googlecode.javaewah.JavaEWAH
+2026-12-14 06:03:19.954 [main] INFO  Launcher    Starting bundle jakarta.activation-api
+2026-12-14 06:03:19.954 [main] INFO  Launcher    Starting bundle org.eclipse.equinox.common
+2026-12-14 06:03:19.961 [main] INFO  Launcher    Starting bundle org.objectweb.asm.tree
+2026-12-14 06:03:19.965 [main] INFO  Launcher    Starting bundle org.apache.commons.commons-io
+2026-12-14 06:03:19.965 [main] INFO  Launcher    Starting bundle org.protege.editor.core.application
+2026-12-14 06:03:19.970 [main] INFO  Launcher    Starting bundle com.sun.xml.bind.jaxb-core
+2026-12-14 06:03:19.974 [main] INFO  Launcher    Starting bundle log4j.over.slf4j
+2026-12-14 06:03:19.974 [main] INFO  Launcher    Starting bundle org.glassfish.pfl.pfl-tf
+2026-12-14 06:03:19.974 [main] INFO  Launcher    Starting bundle com.sun.xml.bind.jaxb-impl
+2026-12-14 06:03:19.989 [main] INFO  Launcher    Starting bundle org.apache.felix.main
+2026-12-14 06:03:19.993 [main] INFO  Launcher    Starting bundle uk.ac.manchester.cs.owl.explanation
+2026-12-14 06:03:19.998 [main] INFO  Launcher    Starting bundle org.protege.owl.rdf
+2026-12-14 06:03:20.001 [main] INFO  Launcher    Starting bundle org.protege.editor.owl.rdf
+2026-12-14 06:03:20.006 [main] INFO  Launcher    Starting bundle code-generation
+2026-12-14 06:03:20.006 [main] INFO  Launcher    Starting bundle org.coode.browser
+2026-12-14 06:03:20.006 [main] INFO  Launcher    Starting bundle existentialquery
+2026-12-14 06:03:20.017 [main] INFO  Launcher    Starting bundle org.protege.ontograf
+2026-12-14 06:03:20.023 [main] INFO  Launcher    Starting bundle org.semanticweb.elk
+2026-12-14 06:03:20.028 [main] INFO  Launcher    Starting bundle cellfie
+2026-12-14 06:03:20.033 [main] INFO  Launcher    Starting bundle org.coode.owlviz
+2026-12-14 06:03:20.038 [main] INFO  Launcher    Starting bundle org.coode.dlquery
+2026-12-14 06:03:20.039 [main] INFO  Launcher    Starting bundle swrltab-plugin
+2026-12-14 06:03:20.039 [main] INFO  Launcher    Starting bundle org.semanticweb.hermit
+2026-12-14 06:03:22.966 [main] INFO  Launcher    The OSGi framework has been started
+2026-12-14 06:03:22.966 [main] INFO  Launcher    
+2026-12-14 06:03:22.977 [FelixDispatchQueue] INFO  ProtegeApplication    ------------------------------------ Protege -----------------------------------
+2026-12-14 06:03:22.982 [FelixDispatchQueue] INFO  ProtegeApplication    Protege Desktop
+2026-12-14 06:03:22.983 [FelixDispatchQueue] INFO  ProtegeApplication    Version 5.6.9, Build 
+2026-12-14 06:03:22.987 [FelixDispatchQueue] INFO  ProtegeApplication    
+2026-12-14 06:03:22.987 [FelixDispatchQueue] INFO  ProtegeApplication    
+2026-12-14 06:03:22.987 [FelixDispatchQueue] INFO  ProtegeApplication    ----------------------------------- Platform -----------------------------------
+2026-12-14 06:03:22.990 [FelixDispatchQueue] INFO  ProtegeApplication    Java: JVM 11.0.25+9  Memory: 4263M
+2026-12-14 06:03:22.990 [FelixDispatchQueue] INFO  ProtegeApplication    Language: en, Country: US
+2026-12-14 06:03:22.990 [FelixDispatchQueue] INFO  ProtegeApplication    Framework: Apache Software Foundation (1.9) 
+2026-12-14 06:03:22.990 [FelixDispatchQueue] INFO  ProtegeApplication    OS: win32 (10.0.0)
+2026-12-14 06:03:22.990 [FelixDispatchQueue] INFO  ProtegeApplication    Processor: x86-64
+
+2026-12-14 06:03:22.994 [FelixDispatchQueue] INFO  ProtegeApplication    
+2026-12-14 06:03:22.994 [FelixDispatchQueue] INFO  ProtegeApplication    ------------------------------------ Plugins -----------------------------------
+2026-12-14 06:03:22.994 [FelixDispatchQueue] INFO  ProtegeApplication    Plugin: Explanation Workbench (3.0.1)
+2026-12-14 06:03:22.994 [FelixDispatchQueue] INFO  ProtegeApplication    Plugin: OWLAPI RDF Library (3.0.1)
+2026-12-14 06:03:22.994 [FelixDispatchQueue] INFO  ProtegeApplication    Plugin: SPARQL Query Plugin (3.0.0)
+2026-12-14 06:03:22.996 [FelixDispatchQueue] INFO  ProtegeApplication    Plugin: OWL Code Generation Plug-in (2.0.0)
+2026-12-14 06:03:22.996 [FelixDispatchQueue] INFO  ProtegeApplication    Plugin: Browser View (OWLDoc) (3.0.3)
+2026-12-14 06:03:22.996 [FelixDispatchQueue] INFO  ProtegeApplication    Plugin: Existential Query (2.0.0)
+2026-12-14 06:03:22.996 [FelixDispatchQueue] INFO  ProtegeApplication    Plugin: OntoGraf (2.0.3)
+2026-12-14 06:03:22.996 [FelixDispatchQueue] INFO  ProtegeApplication    Plugin: ELK Reasoner Protege Plug-in (0.6.0)
+2026-12-14 06:03:22.996 [FelixDispatchQueue] INFO  ProtegeApplication    Plugin: Cellfie Protege 5.0+ Plugin (2.1.0)
+2026-12-14 06:03:22.996 [FelixDispatchQueue] INFO  ProtegeApplication    Plugin: OWLViz (5.0.3)
+2026-12-14 06:03:22.996 [FelixDispatchQueue] INFO  ProtegeApplication    Plugin: DL Query (4.0.1)
+2026-12-14 06:03:22.999 [FelixDispatchQueue] INFO  ProtegeApplication    Plugin: SWRLTab Plugin (2.0.10)
+2026-12-14 06:03:22.999 [FelixDispatchQueue] INFO  ProtegeApplication    Plugin: HermiT Reasoner (1.4.3.456)
+2026-12-14 06:03:22.999 [FelixDispatchQueue] INFO  ProtegeApplication    
+2026-12-14 06:03:34.083 [FelixDispatchQueue] INFO  ProtegeApplication    Creating and setting up empty (default) editor kit
+2026-12-14 06:03:34.102 [FelixDispatchQueue] INFO  OWLEditorKit    OWL API Version: 4.5.29.2024-05-13T12:11:03Z
+2026-12-14 06:03:35.305 [FelixDispatchQueue] INFO  OWLModelManagerImpl    Cannot generate ontology catalog for ontology at http://www.semanticweb.org/dell/ontologies/2026/11/untitled-ontology-12. URI scheme is not "file"
+2026-12-14 06:03:39.401 [FelixDispatchQueue] INFO  OboFoundryRegistryManager    OBO Foundry registry loaded: 269 entries
+2026-12-14 06:03:39.664 [FelixDispatchQueue] INFO  ProtegeApplication    ------------------------------- Auto-update Check ------------------------------
+2026-12-14 06:03:39.673 [FelixDispatchQueue] INFO  ProtegeApplication    Auto-update last performed: Sun Dec 13 23:33:03 GMT 2026
+2026-12-14 06:03:39.718 [FelixDispatchQueue] INFO  ProtegeApplication    Auto-update has not been performed today.  Running it.
+2026-12-14 06:03:39.732 [FelixDispatchQueue] INFO  ProtegeApplication    
+2026-12-14 06:03:39.737 [Auto-Update] INFO  PluginRegistryImpl    ------------------------------ Running Auto-update -----------------------------
+2026-12-14 06:03:39.745 [Auto-Update] INFO  PluginRegistryImpl    
+2026-12-14 06:03:39.748 [Auto-Update] INFO  PluginRegistryImpl    --- Searching for plugins ---
+2026-12-14 06:03:39.752 [Auto-Update] INFO  PluginRegistryImpl    Checking https://raw.githubusercontent.com/protegeproject/autoupdate/master/update-info/5.0.0/plugins.repository
+2026-12-14 06:03:39.752 [Auto-Update] INFO  PluginRegistryImpl        Processing https://raw.githubusercontent.com/protegeproject/autoupdate/master/update-info/5.0.0/plugins.repository as a plugin registry
+2026-12-14 06:03:39.980 [Auto-Update] INFO  PluginRegistryImpl            Checking https://raw.githubusercontent.com/protegeproject/cellfie-plugin/master/update-info/protege-5/update.properties
+2026-12-14 06:03:41.150 [Auto-Update] INFO  PluginRegistryImpl            Checking https://gitlab.ifi.uzh.ch/DDIS-Public/chimp-protege-plugin/-/raw/master/update.properties
+2026-12-14 06:03:41.991 [Auto-Update] INFO  PluginRegistryImpl            Checking https://raw.githubusercontent.com/comodide/CoModIDE/master/update.properties
+2026-12-14 06:03:42.127 [Auto-Update] INFO  PluginRegistryImpl            Checking https://raw.githubusercontent.com/co-ode-owl-plugins/change-tracker/master/update-info/protege-5/update.properties
+2026-12-14 06:03:42.266 [Auto-Update] INFO  PluginRegistryImpl            Checking https://raw.githubusercontent.com/protegeproject/csv-export-plugin/master/src/main/resources/update.properties
+2026-12-14 06:03:42.513 [Auto-Update] INFO  PluginRegistryImpl            Checking https://raw.githubusercontent.com/protegeproject/dlquery/master/update-info/protege-5/update.properties
+2026-12-14 06:03:42.665 [Auto-Update] INFO  PluginRegistryImpl            Checking https://raw.githubusercontent.com/protegeproject/autoupdate/master/elk/0.4.3/update.properties
+2026-12-14 06:03:42.910 [Auto-Update] INFO  PluginRegistryImpl            Checking https://raw.githubusercontent.com/protegeproject/existentialquery/master/update-info/protege-5/update.properties
+2026-12-14 06:03:43.140 [Auto-Update] INFO  PluginRegistryImpl            Checking https://bitbucket.org/dtsarkov/factplusplus/downloads/config.autoupdate.Protege-5.0.txt
+2026-12-14 06:03:43.486 [Auto-Update] INFO  PluginRegistryImpl                The plugin document could not be loaded due to a network error: FileNotFoundException, https://bitbucket.org/dtsarkov/factplusplus/downloads/config.autoupdate.Protege-5.0.txt
+2026-12-14 06:03:43.488 [Auto-Update] INFO  PluginRegistryImpl                Processing https://bitbucket.org/dtsarkov/factplusplus/downloads/config.autoupdate.Protege-5.0.txt as a plugin registry
+2026-12-14 06:03:43.704 [Auto-Update] INFO  PluginRegistryImpl                    Cannot read plugin registry at https://bitbucket.org/dtsarkov/factplusplus/downloads/config.autoupdate.Protege-5.0.txt.  Reason: https://bitbucket.org/dtsarkov/factplusplus/downloads/config.autoupdate.Protege-5.0.txt
+2026-12-14 06:03:43.704 [Auto-Update] INFO  PluginRegistryImpl            Checking https://raw.githubusercontent.com/julianmendez/jcel/master/update-info/protege-5/update.properties
+2026-12-14 06:03:43.853 [Auto-Update] INFO  PluginRegistryImpl            Checking https://raw.githubusercontent.com/KITE-Cloud/AOWLN/master/update.properties
+2026-12-14 06:03:44.084 [Auto-Update] INFO  PluginRegistryImpl            Checking http://www.obdasystems.com/sites/default/files/download/plug-in/update.properties
+2026-12-14 06:03:44.150 [Auto-Update] INFO  PluginRegistryImpl                The plugin update document at http://www.obdasystems.com/sites/default/files/download/plug-in/update.properties is not valid.  Reason: No plugin Id given.
+2026-12-14 06:03:44.156 [Auto-Update] INFO  PluginRegistryImpl                Processing http://www.obdasystems.com/sites/default/files/download/plug-in/update.properties as a plugin registry
+2026-12-14 06:03:44.186 [Auto-Update] INFO  PluginRegistryImpl            Checking https://raw.githubusercontent.com/co-ode-owl-plugins/matrix/master/etc/update.matrix.properties
+2026-12-14 06:03:44.324 [Auto-Update] INFO  PluginRegistryImpl            Checking https://raw.githubusercontent.com/protegeproject/ontograf/master/update-info/protege-5/update.properties
+2026-12-14 06:03:44.574 [Auto-Update] INFO  PluginRegistryImpl            Checking http://isbi.aau.at/ontodebug/update.properties
+2026-12-14 06:03:44.708 [Auto-Update] INFO  PluginRegistryImpl            Checking https://kbss.felk.cvut.cz/tools/owlhierarchy/update.properties
+2026-12-14 06:03:44.912 [Auto-Update] INFO  PluginRegistryImpl            Checking https://raw.githubusercontent.com/ontop/ontop/master/protege/plugin/update.properties
+2026-12-14 06:03:45.064 [Auto-Update] INFO  PluginRegistryImpl            Checking https://raw.githubusercontent.com/protegeproject/rdf-library/master/update-info/protege-5/update.properties
+2026-12-14 06:03:45.270 [Auto-Update] INFO  PluginRegistryImpl            Checking https://raw.githubusercontent.com/protegeproject/owl-diff/master/update-info/protege-5/update.properties
+2026-12-14 06:03:45.469 [Auto-Update] INFO  PluginRegistryImpl            Checking https://raw.githubusercontent.com/co-ode-owl-plugins/owldoc/master/update-info/protege-5/update.properties
+2026-12-14 06:03:45.624 [Auto-Update] INFO  PluginRegistryImpl            Checking https://raw.githubusercontent.com/protegeproject/owlviz/master/update-info/protege-5/update.properties
+2026-12-14 06:03:45.880 [Auto-Update] INFO  PluginRegistryImpl            Checking https://raw.githubusercontent.com/Complexible/pellet/master/protege/plugin/plugins.repository
+2026-12-14 06:03:45.882 [Auto-Update] INFO  PluginRegistryImpl                Processing https://raw.githubusercontent.com/Complexible/pellet/master/protege/plugin/plugins.repository as a plugin registry
+2026-12-14 06:03:46.079 [Auto-Update] INFO  PluginRegistryImpl                    Checking https://raw.githubusercontent.com/Complexible/pellet/master/protege/plugin/update.properties
+2026-12-14 06:03:46.290 [Auto-Update] INFO  PluginRegistryImpl            Checking https://raw.githubusercontent.com/protegeproject/autoupdate/master/snap-sparql-query/update-info/protege-5/update.properties
+2026-12-14 06:03:46.435 [Auto-Update] INFO  PluginRegistryImpl            Checking https://raw.githubusercontent.com/KITE-Cloud/SRE/master/update.properties
+2026-12-14 06:03:47.046 [Auto-Update] INFO  PluginRegistryImpl            Checking https://raw.githubusercontent.com/protegeproject/sparql-query-plugin/master/update-info/protege-5/update.properties
+2026-12-14 06:03:47.183 [Auto-Update] INFO  PluginRegistryImpl            Checking https://raw.githubusercontent.com/protegeproject/swrltab-plugin/master/update-info/protege-5/update.properties
+2026-12-14 06:03:47.315 [Auto-Update] INFO  PluginRegistryImpl            Checking https://raw.githubusercontent.com/md-k-sarker/OWLAx/master/update.properties
+2026-12-14 06:03:47.478 [Auto-Update] INFO  PluginRegistryImpl            Checking https://raw.githubusercontent.com/md-k-sarker/ROWL/master/update.properties
+2026-12-14 06:03:47.725 [Auto-Update] INFO  PluginRegistryImpl            Checking https://raw.githubusercontent.com/owlcollab/protege-obo-plugin/master/update.properties
+2026-12-14 06:03:47.928 [Auto-Update] INFO  PluginRegistryImpl            Checking https://raw.githubusercontent.com/geneontology/protege-taxon-constraints/master/update.properties
+2026-12-14 06:03:48.138 [Auto-Update] INFO  PluginRegistryImpl            Checking https://raw.githubusercontent.com/onor13/odase.protege.plugins.repository/master/odase.plugins.repository
+2026-12-14 06:03:48.138 [Auto-Update] INFO  PluginRegistryImpl                Processing https://raw.githubusercontent.com/onor13/odase.protege.plugins.repository/master/odase.plugins.repository as a plugin registry
+2026-12-14 06:03:48.288 [Auto-Update] INFO  PluginRegistryImpl                    Checking https://raw.githubusercontent.com/onor13/odase.protege.plugin.propertiesInDomainClass/master/update.properties
+2026-12-14 06:03:48.441 [Auto-Update] INFO  PluginRegistryImpl                    Checking https://raw.githubusercontent.com/onor13/odase.protege.plugin.individualPropertiesContextualAssertions/master/update.properties
+2026-12-14 06:03:48.719 [Auto-Update] INFO  PluginRegistryImpl            Checking https://raw.githubusercontent.com/NJITSABOC/oaf-protege/OAFSummarizationPlugin/update-info/protege-5/update.properties
+2026-12-14 06:03:48.881 [Auto-Update] INFO  PluginRegistryImpl            Checking https://raw.githubusercontent.com/fekaputra/shacl-plugin/master/update-info/protege-5/update.properties
+2026-12-14 06:03:49.062 [Auto-Update] INFO  PluginRegistryImpl    
+2026-12-14 06:04:30.735 [AWT-EventQueue-0] INFO  OWLEditorKit    OWL API Version: 4.5.29.2024-05-13T12:11:03Z
+2026-12-14 06:04:36.672 [AWT-EventQueue-0] INFO  OWLModelManagerImpl    ------------------------------- Loading Ontology -------------------------------
+2026-12-14 06:04:36.672 [AWT-EventQueue-0] INFO  OWLModelManagerImpl    Loading ontology from file:/C:/Users/DELL/.Protege/jouletutor.owl
+2026-12-14 06:04:38.068 [pool-5-thread-1] INFO  OntologyLoader    Finished loading file:/C:/Users/DELL/.Protege/jouletutor.owl
+2026-12-14 06:04:38.107 [AWT-EventQueue-0] INFO  OWLModelManagerImpl    Loading for ontology and imports closure successfully completed in 1433 ms
+2026-12-14 06:04:38.115 [AWT-EventQueue-0] INFO  OWLModelManagerImpl    
+2026-12-14 06:04:38.452 [AWT-EventQueue-0] INFO  OWLEditorKit    ---------------------------- Disposing of Workspace ----------------------------
+2026-12-14 06:04:38.675 [AWT-EventQueue-0] INFO  TabbedWorkspace    Saved tab state for 'DL Query' tab
+2026-12-14 06:04:38.679 [AWT-EventQueue-0] INFO  TabbedWorkspace    Saved tab state for 'Active ontology' tab
+2026-12-14 06:04:38.685 [AWT-EventQueue-0] INFO  TabbedWorkspace    Saved tab state for 'Entities' tab
+2026-12-14 06:04:38.694 [AWT-EventQueue-0] INFO  TabbedWorkspace    Saved tab state for 'Individuals by class' tab
+2026-12-14 06:04:38.696 [AWT-EventQueue-0] INFO  TabbedWorkspace    Saved workspace
+2026-12-14 06:04:38.697 [AWT-EventQueue-0] INFO  TabbedWorkspace    Disposed of 'DL Query' tab
+2026-12-14 06:04:38.704 [AWT-EventQueue-0] INFO  TabbedWorkspace    Disposed of 'Active ontology' tab
+2026-12-14 06:04:38.708 [AWT-EventQueue-0] INFO  TabbedWorkspace    Disposed of 'Entities' tab
+2026-12-14 06:04:38.716 [AWT-EventQueue-0] INFO  TabbedWorkspace    Disposed of 'Individuals by class' tab
+2026-12-14 06:04:38.718 [AWT-EventQueue-0] INFO  TabbedWorkspace    Disposed of workspace
+2026-12-14 06:04:38.724 [AWT-EventQueue-0] INFO  OWLEditorKit    
+2026-12-14 06:04:38.836 [AWT-EventQueue-0] INFO  ActiveOntologyIdRangesPolicyManager    [IdRanges] Updating entity creation preferences
+2026-12-14 06:04:39.142 [AWT-EventQueue-0] INFO  Bioregistry    Cached 1430 Bioregistry resources (2039 prefixes)
+2026-12-14 06:09:52.436 [AWT-EventQueue-0] INFO  OWLEditorKit    ---------------------------- Disposing of Workspace ----------------------------
+2026-12-14 06:09:52.454 [AWT-EventQueue-0] INFO  TabbedWorkspace    Saved tab state for 'OWLViz' tab
+2026-12-14 06:09:52.457 [AWT-EventQueue-0] INFO  TabbedWorkspace    Saved tab state for 'Entities' tab
+2026-12-14 06:09:52.457 [AWT-EventQueue-0] INFO  TabbedWorkspace    Saved tab state for 'DL Query' tab
+2026-12-14 06:09:52.464 [AWT-EventQueue-0] INFO  TabbedWorkspace    Saved tab state for 'Active ontology' tab
+2026-12-14 06:09:52.470 [AWT-EventQueue-0] INFO  TabbedWorkspace    Saved tab state for 'Individuals by class' tab
+2026-12-14 06:09:52.470 [AWT-EventQueue-0] INFO  TabbedWorkspace    Saved workspace
+2026-12-14 06:09:52.475 [AWT-EventQueue-0] INFO  TabbedWorkspace    Disposed of 'OWLViz' tab
+2026-12-14 06:09:52.478 [AWT-EventQueue-0] INFO  TabbedWorkspace    Disposed of 'Entities' tab
+2026-12-14 06:09:52.478 [AWT-EventQueue-0] INFO  TabbedWorkspace    Disposed of 'DL Query' tab
+2026-12-14 06:09:52.488 [AWT-EventQueue-0] INFO  TabbedWorkspace    Disposed of 'Active ontology' tab
+2026-12-14 06:09:52.494 [AWT-EventQueue-0] INFO  TabbedWorkspace    Disposed of 'Individuals by class' tab
+2026-12-14 06:09:52.509 [AWT-EventQueue-0] INFO  TabbedWorkspace    Disposed of workspace
+2026-12-14 06:09:52.509 [AWT-EventQueue-0] INFO  OWLEditorKit    
+2026-12-14 06:09:52.665 [Close OSGi Session] INFO  Launcher    ----------------------- Shutting down Protege -----------------------
+2026-12-14 06:09:52.673 [Close OSGi Session] INFO  Launcher    Cleaning up temporary directories

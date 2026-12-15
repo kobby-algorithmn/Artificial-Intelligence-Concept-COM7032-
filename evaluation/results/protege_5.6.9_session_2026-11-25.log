@@ -1,0 +1,148 @@
+2026-11-25 11:02:07.076 [main] INFO  Launcher    ********************************************************************************
+2026-11-25 11:02:07.079 [main] INFO  Launcher    **                                  Protege                                   **
+2026-11-25 11:02:07.079 [main] INFO  Launcher    ********************************************************************************
+2026-11-25 11:02:07.079 [main] INFO  Launcher    
+2026-11-25 11:02:07.080 [main] INFO  Launcher    ----------------- Initialising and Starting the OSGi Framework -----------------
+2026-11-25 11:02:07.080 [main] INFO  Launcher    FrameworkFactory Class: org.apache.felix.framework.FrameworkFactory
+2026-11-25 11:02:07.083 [main] INFO  Launcher    
+2026-11-25 11:02:07.415 [main] INFO  Launcher    The OSGi framework has been initialised
+2026-11-25 11:02:13.409 [main] INFO  Launcher    ------------------------------- Starting Bundles -------------------------------
+2026-11-25 11:02:13.411 [main] INFO  Launcher    Starting bundle org.protege.common
+2026-11-25 11:02:13.412 [main] INFO  Launcher    Starting bundle org.eclipse.equinox.supplement
+2026-11-25 11:02:13.419 [main] INFO  Launcher    Starting bundle org.eclipse.equinox.common
+2026-11-25 11:02:13.424 [main] INFO  Launcher    Starting bundle org.eclipse.equinox.registry
+2026-11-25 11:02:13.426 [main] INFO  Launcher    Starting bundle org.protege.editor.core.application
+2026-11-25 11:02:13.427 [main] INFO  Launcher    Starting bundle com.google.guava
+2026-11-25 11:02:13.428 [main] INFO  Launcher    Starting bundle org.glassfish.pfl.pfl-dynamic
+2026-11-25 11:02:13.429 [main] INFO  Launcher    Starting bundle org.eclipse.equinox.registry
+2026-11-25 11:02:13.430 [main] INFO  Launcher    Starting bundle jul.to.slf4j
+2026-11-25 11:02:13.432 [main] INFO  Launcher    Starting bundle org.semanticweb.owl.owlapi
+2026-11-25 11:02:13.435 [main] INFO  Launcher    Starting bundle org.objectweb.asm.util
+2026-11-25 11:02:13.439 [main] INFO  Launcher    Starting bundle org.glassfish.external.management-api
+2026-11-25 11:02:13.441 [main] INFO  Launcher    Starting bundle jaxb-api
+2026-11-25 11:02:13.442 [main] INFO  Launcher    Starting bundle org.protege.common
+2026-11-25 11:02:13.443 [main] INFO  Launcher    Starting bundle org.protege.editor.owl
+2026-11-25 11:02:13.444 [main] INFO  Launcher    Starting bundle org.eclipse.jgit
+2026-11-25 11:02:13.453 [main] INFO  Launcher    Starting bundle ch.qos.logback.classic
+2026-11-25 11:02:13.458 [main] INFO  Launcher    Starting bundle slf4j.api
+2026-11-25 11:02:13.460 [main] INFO  Launcher    Starting bundle ch.qos.logback.core
+2026-11-25 11:02:13.461 [main] INFO  Launcher    Starting bundle org.objectweb.asm.tree.analysis
+2026-11-25 11:02:13.461 [main] INFO  Launcher    Starting bundle org.eclipse.equinox.supplement
+2026-11-25 11:02:13.462 [main] INFO  Launcher    Starting bundle org.objectweb.asm
+2026-11-25 11:02:13.475 [main] INFO  Launcher    Starting bundle org.jsr-305
+2026-11-25 11:02:13.477 [main] INFO  Launcher    Starting bundle org.apache.servicemix.bundles.javax-inject
+2026-11-25 11:02:13.478 [main] INFO  Launcher    Starting bundle org.glassfish.corba.glassfish-corba-omgapi
+2026-11-25 11:02:13.479 [main] INFO  Launcher    Starting bundle org.glassfish.pfl.pfl-basic
+2026-11-25 11:02:13.486 [main] INFO  Launcher    Starting bundle com.googlecode.javaewah.JavaEWAH
+2026-11-25 11:02:13.491 [main] INFO  Launcher    Starting bundle jakarta.activation-api
+2026-11-25 11:02:13.491 [main] INFO  Launcher    Starting bundle org.eclipse.equinox.common
+2026-11-25 11:02:13.493 [main] INFO  Launcher    Starting bundle org.objectweb.asm.tree
+2026-11-25 11:02:13.510 [main] INFO  Launcher    Starting bundle org.apache.commons.commons-io
+2026-11-25 11:02:13.511 [main] INFO  Launcher    Starting bundle org.protege.editor.core.application
+2026-11-25 11:02:13.513 [main] INFO  Launcher    Starting bundle com.sun.xml.bind.jaxb-core
+2026-11-25 11:02:13.521 [main] INFO  Launcher    Starting bundle log4j.over.slf4j
+2026-11-25 11:02:13.524 [main] INFO  Launcher    Starting bundle org.glassfish.pfl.pfl-tf
+2026-11-25 11:02:13.526 [main] INFO  Launcher    Starting bundle com.sun.xml.bind.jaxb-impl
+2026-11-25 11:02:13.528 [main] INFO  Launcher    Starting bundle org.apache.felix.main
+2026-11-25 11:02:13.529 [main] INFO  Launcher    Starting bundle uk.ac.manchester.cs.owl.explanation
+2026-11-25 11:02:13.531 [main] INFO  Launcher    Starting bundle org.protege.owl.rdf
+2026-11-25 11:02:13.535 [main] INFO  Launcher    Starting bundle org.protege.editor.owl.rdf
+2026-11-25 11:02:13.539 [main] INFO  Launcher    Starting bundle code-generation
+2026-11-25 11:02:13.541 [main] INFO  Launcher    Starting bundle org.coode.browser
+2026-11-25 11:02:13.542 [main] INFO  Launcher    Starting bundle existentialquery
+2026-11-25 11:02:13.544 [main] INFO  Launcher    Starting bundle org.protege.ontograf
+2026-11-25 11:02:13.545 [main] INFO  Launcher    Starting bundle org.semanticweb.elk
+2026-11-25 11:02:13.547 [main] INFO  Launcher    Starting bundle cellfie
+2026-11-25 11:02:13.554 [main] INFO  Launcher    Starting bundle org.coode.owlviz
+2026-11-25 11:02:13.558 [main] INFO  Launcher    Starting bundle org.coode.dlquery
+2026-11-25 11:02:13.560 [main] INFO  Launcher    Starting bundle swrltab-plugin
+2026-11-25 11:02:13.562 [main] INFO  Launcher    Starting bundle org.semanticweb.hermit
+2026-11-25 11:02:15.465 [main] INFO  Launcher    The OSGi framework has been started
+2026-11-25 11:02:15.466 [main] INFO  Launcher    
+2026-11-25 11:02:15.474 [FelixDispatchQueue] INFO  ProtegeApplication    ------------------------------------ Protege -----------------------------------
+2026-11-25 11:02:15.481 [FelixDispatchQueue] INFO  ProtegeApplication    Protege Desktop
+2026-11-25 11:02:15.483 [FelixDispatchQueue] INFO  ProtegeApplication    Version 5.6.9, Build 
+2026-11-25 11:02:15.492 [FelixDispatchQueue] INFO  ProtegeApplication    
+2026-11-25 11:02:15.492 [FelixDispatchQueue] INFO  ProtegeApplication    
+2026-11-25 11:02:15.492 [FelixDispatchQueue] INFO  ProtegeApplication    ----------------------------------- Platform -----------------------------------
+2026-11-25 11:02:15.493 [FelixDispatchQueue] INFO  ProtegeApplication    Java: JVM 11.0.25+9  Memory: 9663M
+2026-11-25 11:02:15.494 [FelixDispatchQueue] INFO  ProtegeApplication    Language: en, Country: US
+2026-11-25 11:02:15.494 [FelixDispatchQueue] INFO  ProtegeApplication    Framework: Apache Software Foundation (1.9) 
+2026-11-25 11:02:15.495 [FelixDispatchQueue] INFO  ProtegeApplication    OS: win32 (10.0.0)
+2026-11-25 11:02:15.495 [FelixDispatchQueue] INFO  ProtegeApplication    Processor: x86-64
+
+2026-11-25 11:02:15.495 [FelixDispatchQueue] INFO  ProtegeApplication    
+2026-11-25 11:02:15.495 [FelixDispatchQueue] INFO  ProtegeApplication    ------------------------------------ Plugins -----------------------------------
+2026-11-25 11:02:15.496 [FelixDispatchQueue] INFO  ProtegeApplication    Plugin: Explanation Workbench (3.0.1)
+2026-11-25 11:02:15.496 [FelixDispatchQueue] INFO  ProtegeApplication    Plugin: OWLAPI RDF Library (3.0.1)
+2026-11-25 11:02:15.496 [FelixDispatchQueue] INFO  ProtegeApplication    Plugin: SPARQL Query Plugin (3.0.0)
+2026-11-25 11:02:15.497 [FelixDispatchQueue] INFO  ProtegeApplication    Plugin: OWL Code Generation Plug-in (2.0.0)
+2026-11-25 11:02:15.497 [FelixDispatchQueue] INFO  ProtegeApplication    Plugin: Browser View (OWLDoc) (3.0.3)
+2026-11-25 11:02:15.498 [FelixDispatchQueue] INFO  ProtegeApplication    Plugin: Existential Query (2.0.0)
+2026-11-25 11:02:15.498 [FelixDispatchQueue] INFO  ProtegeApplication    Plugin: OntoGraf (2.0.3)
+2026-11-25 11:02:15.499 [FelixDispatchQueue] INFO  ProtegeApplication    Plugin: ELK Reasoner Protege Plug-in (0.6.0)
+2026-11-25 11:02:15.500 [FelixDispatchQueue] INFO  ProtegeApplication    Plugin: Cellfie Protege 5.0+ Plugin (2.1.0)
+2026-11-25 11:02:15.500 [FelixDispatchQueue] INFO  ProtegeApplication    Plugin: OWLViz (5.0.3)
+2026-11-25 11:02:15.502 [FelixDispatchQueue] INFO  ProtegeApplication    Plugin: DL Query (4.0.1)
+2026-11-25 11:02:15.503 [FelixDispatchQueue] INFO  ProtegeApplication    Plugin: SWRLTab Plugin (2.0.10)
+2026-11-25 11:02:15.506 [FelixDispatchQueue] INFO  ProtegeApplication    Plugin: HermiT Reasoner (1.4.3.456)
+2026-11-25 11:02:15.507 [FelixDispatchQueue] INFO  ProtegeApplication    
+2026-11-25 11:02:23.775 [FelixDispatchQueue] INFO  ProtegeApplication    Creating and setting up empty (default) editor kit
+2026-11-25 11:02:23.798 [FelixDispatchQueue] INFO  OWLEditorKit    OWL API Version: 4.5.29.2024-05-13T12:11:03Z
+2026-11-25 11:02:24.889 [FelixDispatchQueue] INFO  OWLModelManagerImpl    Cannot generate ontology catalog for ontology at http://www.semanticweb.org/dell/ontologies/2026/10/untitled-ontology-3. URI scheme is not "file"
+2026-11-25 11:02:26.905 [FelixDispatchQueue] INFO  OboFoundryRegistryManager    OBO Foundry registry loaded: 269 entries
+2026-11-25 11:02:27.094 [FelixDispatchQueue] INFO  ProtegeApplication    ------------------------------- Auto-update Check ------------------------------
+2026-11-25 11:02:27.102 [FelixDispatchQueue] INFO  ProtegeApplication    Auto-update last performed: Wed Nov 25 10:18:58 GMT 2026
+2026-11-25 11:02:27.141 [FelixDispatchQueue] INFO  ProtegeApplication    Auto-update has been performed today.  Not performing it again.
+2026-11-25 11:02:27.141 [FelixDispatchQueue] INFO  ProtegeApplication    
+2026-11-25 11:03:23.918 [AWT-EventQueue-0] INFO  OWLEditorKit    OWL API Version: 4.5.29.2024-05-13T12:11:03Z
+2026-11-25 11:03:31.012 [AWT-EventQueue-0] INFO  OWLModelManagerImpl    ------------------------------- Loading Ontology -------------------------------
+2026-11-25 11:03:31.012 [AWT-EventQueue-0] INFO  OWLModelManagerImpl    Loading ontology from file:/C:/Users/DELL/Downloads/jouletutor.owl
+2026-11-25 11:03:32.567 [pool-4-thread-1] INFO  OntologyLoader    Finished loading file:/C:/Users/DELL/Downloads/jouletutor.owl
+2026-11-25 11:03:32.667 [AWT-EventQueue-0] INFO  OWLModelManagerImpl    Loading for ontology and imports closure successfully completed in 1653 ms
+2026-11-25 11:03:32.670 [AWT-EventQueue-0] INFO  OWLModelManagerImpl    
+2026-11-25 11:03:33.087 [AWT-EventQueue-0] INFO  OWLEditorKit    ---------------------------- Disposing of Workspace ----------------------------
+2026-11-25 11:03:33.236 [AWT-EventQueue-0] INFO  TabbedWorkspace    Saved tab state for 'Entities' tab
+2026-11-25 11:03:33.242 [AWT-EventQueue-0] INFO  TabbedWorkspace    Saved tab state for 'DL Query' tab
+2026-11-25 11:03:33.246 [AWT-EventQueue-0] INFO  TabbedWorkspace    Saved tab state for 'Active ontology' tab
+2026-11-25 11:03:33.251 [AWT-EventQueue-0] INFO  TabbedWorkspace    Saved tab state for 'Individuals by class' tab
+2026-11-25 11:03:33.252 [AWT-EventQueue-0] INFO  TabbedWorkspace    Saved workspace
+2026-11-25 11:03:33.256 [AWT-EventQueue-0] INFO  TabbedWorkspace    Disposed of 'Entities' tab
+2026-11-25 11:03:33.260 [AWT-EventQueue-0] INFO  TabbedWorkspace    Disposed of 'DL Query' tab
+2026-11-25 11:03:33.266 [AWT-EventQueue-0] INFO  TabbedWorkspace    Disposed of 'Active ontology' tab
+2026-11-25 11:03:33.269 [AWT-EventQueue-0] INFO  TabbedWorkspace    Disposed of 'Individuals by class' tab
+2026-11-25 11:03:33.271 [AWT-EventQueue-0] INFO  TabbedWorkspace    Disposed of workspace
+2026-11-25 11:03:33.288 [AWT-EventQueue-0] INFO  OWLEditorKit    
+2026-11-25 11:03:33.407 [AWT-EventQueue-0] INFO  ActiveOntologyIdRangesPolicyManager    [IdRanges] Updating entity creation preferences
+2026-11-25 11:03:33.837 [AWT-EventQueue-0] INFO  Bioregistry    Cached 1430 Bioregistry resources (2039 prefixes)
+2026-11-25 11:09:16.152 [Classification Thread] INFO  OWLReasonerManager    ------------------------------- Running Reasoner -------------------------------
+2026-11-25 11:09:16.912 [Classification Thread] INFO  OWLReasonerManager    Pre-computing inferences:
+2026-11-25 11:09:16.913 [Classification Thread] INFO  OWLReasonerManager        - class hierarchy
+2026-11-25 11:09:16.913 [Classification Thread] INFO  OWLReasonerManager        - object property hierarchy
+2026-11-25 11:09:16.913 [Classification Thread] INFO  OWLReasonerManager        - data property hierarchy
+2026-11-25 11:09:16.914 [Classification Thread] INFO  OWLReasonerManager        - class assertions
+2026-11-25 11:09:16.915 [Classification Thread] INFO  OWLReasonerManager        - object property assertions
+2026-11-25 11:09:16.916 [Classification Thread] INFO  OWLReasonerManager        - same individuals
+2026-11-25 11:09:37.410 [Classification Thread] INFO  OWLReasonerManager    Ontologies processed in 21258 ms by HermiT
+2026-11-25 11:09:37.412 [Classification Thread] INFO  OWLReasonerManager    
+2026-11-25 11:10:48.650 [AWT-EventQueue-0] INFO  ResultsList    ------------------------------ Executing DL Query ------------------------------
+2026-11-25 11:10:48.652 [AWT-EventQueue-0] INFO  ResultsList    Computed results for Subclasses in 0 ms
+2026-11-25 11:10:48.654 [AWT-EventQueue-0] INFO  ResultsList    Computed results for Instances in 0 ms
+2026-11-25 11:10:48.655 [AWT-EventQueue-0] INFO  ResultsList    
+2026-11-25 11:14:08.581 [AWT-EventQueue-0] INFO  ResultsList    ------------------------------ Executing DL Query ------------------------------
+2026-11-25 11:14:08.582 [AWT-EventQueue-0] INFO  ResultsList    Computed results for Subclasses in 0 ms
+2026-11-25 11:14:08.582 [AWT-EventQueue-0] INFO  ResultsList    
+2026-11-25 11:14:20.120 [AWT-EventQueue-0] INFO  OWLEditorKit    ---------------------------- Disposing of Workspace ----------------------------
+2026-11-25 11:14:20.129 [AWT-EventQueue-0] INFO  TabbedWorkspace    Saved tab state for 'Individuals by class' tab
+2026-11-25 11:14:20.133 [AWT-EventQueue-0] INFO  TabbedWorkspace    Saved tab state for 'DL Query' tab
+2026-11-25 11:14:20.135 [AWT-EventQueue-0] INFO  TabbedWorkspace    Saved tab state for 'Active ontology' tab
+2026-11-25 11:14:20.140 [AWT-EventQueue-0] INFO  TabbedWorkspace    Saved tab state for 'Entities' tab
+2026-11-25 11:14:20.141 [AWT-EventQueue-0] INFO  TabbedWorkspace    Saved workspace
+2026-11-25 11:14:20.148 [AWT-EventQueue-0] INFO  TabbedWorkspace    Disposed of 'Individuals by class' tab
+2026-11-25 11:14:20.148 [AWT-EventQueue-0] INFO  TabbedWorkspace    Disposed of 'DL Query' tab
+2026-11-25 11:14:20.153 [AWT-EventQueue-0] INFO  TabbedWorkspace    Disposed of 'Active ontology' tab
+2026-11-25 11:14:20.177 [AWT-EventQueue-0] INFO  TabbedWorkspace    Disposed of 'Entities' tab
+2026-11-25 11:14:20.198 [AWT-EventQueue-0] INFO  TabbedWorkspace    Disposed of workspace
+2026-11-25 11:14:20.201 [AWT-EventQueue-0] INFO  OWLEditorKit    
+2026-11-25 11:14:20.408 [Close OSGi Session] INFO  Launcher    ----------------------- Shutting down Protege -----------------------
+2026-11-25 11:14:20.408 [Close OSGi Session] INFO  Launcher    Cleaning up temporary directories

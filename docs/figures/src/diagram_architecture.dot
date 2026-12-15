@@ -1,0 +1,24 @@
+digraph G { rankdir=TB; nodesep=0.22; ranksep=0.4; compound=true; fontname="Inter";
+      node [shape=box, style="rounded,filled", fontname="Inter", fontsize=11, margin="0.1,0.07", color="#c3c2b7"];
+      edge [fontname="Inter", fontsize=9, color="#52514e", fontcolor="#52514e", arrowsize=0.7];
+      learner [label="Learner (web browser)", shape=box, style="rounded", color="#898781"];
+      subgraph cluster_ui { label="Interface model"; labeljust=l; fontsize=9.5; fontcolor="#898781"; color="#e1e0d9"; style=rounded;
+        ui [label=<<b>Streamlit application (app.py)</b><br/><font point-size="9" color="#52514e">My pathway · Learn · Practise · Progress<br/>Ask the tutor · Ontology explorer · About and privacy</font>>, fillcolor="#e3eefc"]; }
+      subgraph cluster_tutor { label="Tutoring layer (package jouletutor)"; labeljust=l; fontsize=9.5; fontcolor="#898781"; color="#e1e0d9"; style=rounded;
+        policy [label=<<b>Tutoring policy</b><br/><font point-size="9" color="#52514e">tutor_policy.py<br/>pedagogical model:<br/>what next, and why</font>>, fillcolor="#fde8de"];
+        engine [label=<<b>Problem engine</b><br/><font point-size="9" color="#52514e">problem_engine.py, safe_eval.py<br/>generation, checking,<br/>mal-rule diagnosis, hints</font>>, fillcolor="#fde8de"];
+        chat [label=<<b>Tutor chat</b><br/><font point-size="9" color="#52514e">genai_tutor.py<br/>retrieval, guards,<br/>offline tutor or LLM</font>>, fillcolor="#fde8de"];
+        student [label=<<b>Student model</b><br/><font point-size="9" color="#52514e">student_model.py<br/>Bayesian knowledge<br/>tracing</font>>, fillcolor="#dcf3ea"]; }
+      subgraph cluster_kb { label="Knowledge layer"; labeljust=l; fontsize=9.5; fontcolor="#898781"; color="#e1e0d9"; style=rounded;
+        service [label=<<b>Ontology service (ontology_service.py)</b><br/><font point-size="9" color="#52514e">Owlready2 · SPARQL · HermiT · inference cache</font>>, fillcolor="#e3eefc"]; }
+      owl [label=<<b>jouletutor.owl</b><br/><font point-size="9" color="#52514e">domain and pedagogical<br/>knowledge (OWL 2 DL)</font>>, shape=cylinder, style=filled, fillcolor="#e3eefc"];
+      cache [label=<<b>Inference cache</b><br/><font point-size="9" color="#52514e">materialised inferences<br/>+ SHA-256 digest</font>>, shape=cylinder, style=filled, fillcolor=white];
+      db [label=<<b>SQLite</b><br/><font point-size="9" color="#52514e">attempts, mastery,<br/>misconception events</font>>, shape=cylinder, style=filled, fillcolor="#dcf3ea"];
+      llm [label=<<b>Language model</b><br/><font point-size="9" color="#52514e">optional, external API</font>>, style="rounded,dashed", color="#898781"];
+      learner -> ui [dir=both, label="  HTTPS / WebSocket"];
+      ui -> policy; ui -> engine; ui -> student; ui -> chat;
+      policy -> service [label=" concepts open\l to study (SPARQL)\l"]; engine -> service; chat -> service [label=" facts"];
+      student -> service [label=" mastery states"]; student -> db;
+      service -> owl [label=" load"]; service -> cache [dir=both, label=" read / refresh"]; chat -> llm [style=dashed, label=" prompt without\l the answer\l"];
+      {rank=same; owl; cache; llm; db;}
+    }

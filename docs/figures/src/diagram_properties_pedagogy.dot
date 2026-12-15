@@ -1,0 +1,41 @@
+digraph G { rankdir=LR; nodesep=0.16; ranksep=0.3; node [shape=box, style="rounded,filled", fontname="Inter", fontsize=11, margin="0.11,0.06", color="#c3c2b7"]; edge [fontname="Inter", fontsize=9, color="#52514e", fontcolor="#52514e", arrowsize=0.7];
+"NumericProblem" [fillcolor="#fde8de"];
+"ConceptualQuestion" [fillcolor="#fde8de"];
+"AnswerOption" [fillcolor="#fde8de"];
+"SpecificMalRule" [fillcolor="#fde8de"];
+"ProblemParameter" [fillcolor="#fde8de"];
+"Hint" [fillcolor="#fde8de"];
+"SolutionStep" [fillcolor="#fde8de"];
+"KnowledgeComponent" [fillcolor="#e3eefc"];
+"Formula" [fillcolor="#e3eefc"];
+"PhysicalQuantity" [fillcolor="#e3eefc"];
+"Misconception" [fillcolor="#e3eefc"];
+"NumericProblem" -> "KnowledgeComponent" [label="assessesConcept"];
+"ConceptualQuestion" -> "KnowledgeComponent" [label="assessesConcept"];
+"NumericProblem" -> "Formula" [label="requiresFormula ⊒
+hasPrincipalFormula (F)"];
+"NumericProblem" -> "PhysicalQuantity" [label="hasTarget
+Quantity (F)"];
+"NumericProblem" -> "SpecificMalRule" [label="hasMalRule"];
+"SpecificMalRule" -> "Misconception" [label="evidences
+Misconception (F)"];
+"ConceptualQuestion" -> "AnswerOption" [label="hasAnswer
+Option (IF)"];
+"AnswerOption" -> "Misconception" [label="evidences
+Misconception (F)"];
+"NumericProblem" -> "ProblemParameter" [label="hasParameter
+(IF)"];
+"ProblemParameter" -> "PhysicalQuantity" [label="represents
+Quantity (F)"];
+"NumericProblem" -> "Hint" [label="hasHint (IF)"];
+"NumericProblem" -> "SolutionStep" [label="hasSolution
+Step (IF)"];
+"NumericProblem" -> "KnowledgeComponent" [label="presupposes
+Concept (chain)", style=dashed, color="#eb6834", fontcolor="#a3401a"];
+"NumericProblem" -> "Misconception" [label="canDiagnose
+(chain)", style=dashed, color="#eb6834", fontcolor="#a3401a"];
+"ConceptualQuestion" -> "Misconception" [label="canDiagnose
+(chain)", style=dashed, color="#eb6834", fontcolor="#a3401a"];
+"NumericProblem" -> "PhysicalQuantity" [label="usesQuantity
+(chain)", style=dashed, color="#eb6834", fontcolor="#a3401a"];
+}

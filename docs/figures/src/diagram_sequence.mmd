@@ -1,0 +1,27 @@
+%%{init: {"theme": "base", "sequence": {"actorMargin": 34, "messageMargin": 26, "boxMargin": 6, "noteMargin": 8, "width": 118, "height": 44},
+      "themeVariables": {"fontFamily": "Inter, Helvetica, Arial", "fontSize": "17px", "primaryColor": "#e3eefc",
+      "primaryBorderColor": "#c3c2b7", "primaryTextColor": "#0b0b0b", "lineColor": "#52514e", "signalColor": "#52514e",
+      "signalTextColor": "#0b0b0b", "noteBkgColor": "#fde8de", "noteBorderColor": "#c3c2b7", "actorLineColor": "#c3c2b7"}}}%%
+sequenceDiagram
+    autonumber
+    actor L as Learner
+    participant UI as Interface
+    participant PE as Problem<br/>engine
+    participant SM as Student<br/>model
+    participant TP as Tutoring<br/>policy
+    participant OS as Ontology<br/>service
+    participant DB as SQLite
+    L->>UI: answer and unit
+    UI->>PE: check(value, unit)
+    PE->>OS: units, mal-rules, tolerances
+    Note over PE: safe_eval evaluates<br/>each mal-rule
+    PE-->>UI: result, diagnosis
+    UI->>SM: record_outcome(unaided?)
+    Note over SM: knowledge-tracing<br/>update
+    UI->>DB: log attempt and misconception
+    UI->>TP: next_activity(state)
+    TP->>OS: sync, then query
+    Note over OS: rule R1, then SPARQL<br/>FILTER NOT EXISTS
+    OS-->>TP: concepts open to study
+    TP-->>UI: activity, reason, evidence
+    UI-->>L: feedback, next step

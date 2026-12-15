@@ -1,0 +1,7 @@
+# Runtime dependencies (versions the system was built and tested with, Python 3.13)
+streamlit==1.67.0
+owlready2==0.51
+pandas==3.0.5
+altair==6.3.0
+requests>=2.32
+rdflib==7.6.0          # Owlready2 needs it to count the triples of the knowledge base
