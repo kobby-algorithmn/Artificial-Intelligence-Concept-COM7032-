@@ -9,6 +9,10 @@ Everything the tutor knows about the subject is held in an OWL 2 DL ontology, `o
 which opens and classifies in Protégé. The Python code contains procedures but no physics: lessons,
 problems, hints, misconceptions and free-body diagrams are all read from the ontology.
 
+The zip submitted with the report contains the runnable system (`app.py`, `jouletutor/`, `ontology/`) and its
+tests. The evaluation scripts and their results (`evaluation/`) and the figures used in the report (`docs/`)
+are in this repository.
+
 ## What it does
 
 * **Adaptive pathway.** Bayesian knowledge tracing estimates mastery of each concept; a concept opens when
