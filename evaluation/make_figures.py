@@ -1151,12 +1151,12 @@ def deployment():
       node [shape=box, style="rounded,filled", fillcolor=white, fontname="{FONT}", fontsize=11, margin="0.13,0.08", color="{AXIS}"];
       edge [fontname="{FONT}", fontsize=9, color="{INK2}", fontcolor="{INK2}", arrowsize=0.7];
       browser [label={t("Learner's browser", "no installation; no learner data stored locally")}];
-      proxy [label={t("Reverse proxy", "TLS termination, rate limiting")}];
+      proxy [label={t("Reverse proxy (planned)", "TLS termination, rate limiting")}, style="rounded,filled,dotted", color="{MUTED}"];
       subgraph cluster_c {{ label="Container, non-root user"; labeljust=l; fontsize=9.5; fontcolor="{MUTED}"; color="{GRID}"; style=rounded;
         app [label={t("Streamlit server process", "one shared read-only knowledge base;<br/>learner state held per session")}, fillcolor="#e3eefc"];
         cache [label={t("Ontology and inference cache", "baked into the image at build time")}, shape=cylinder];
       }}
-      build [label={t("Build stage", "HermiT (Java) reasons once; the test suite<br/>and the OWL API check gate the build")}, fillcolor="#fde8de"];
+      build [label={t("Build stage", "HermiT (Java) reasons once;<br/>planned: the test suite and the<br/>OWL API check gate the build")}, fillcolor="#fde8de"];
       volume [label={t("Data volume", "SQLite file:<br/>pseudonymous learner records")}, shape=cylinder, fillcolor="#dcf3ea"];
       llm [label={t("Language-model provider", "optional; API key held in<br/>an environment variable")}, style="rounded,dashed", color="{MUTED}"];
       browser -> proxy [label="  HTTPS", dir=both]; proxy -> app [label="  HTTP / WebSocket", dir=both];
@@ -1169,7 +1169,7 @@ def deployment():
 
 
 def sequence():
-    src = """%%{init: {"theme": "base", "sequence": {"actorMargin": 34, "messageMargin": 26, "boxMargin": 6, "noteMargin": 8, "width": 118, "height": 44},
+    src = """%%{init: {"theme": "base", "sequence": {"actorMargin": 34, "messageMargin": 26, "boxMargin": 6, "noteMargin": 24, "width": 118, "height": 44},
       "themeVariables": {"fontFamily": "Inter, Helvetica, Arial", "fontSize": "17px", "primaryColor": "#e3eefc",
       "primaryBorderColor": "#c3c2b7", "primaryTextColor": "#0b0b0b", "lineColor": "#52514e", "signalColor": "#52514e",
       "signalTextColor": "#0b0b0b", "noteBkgColor": "#fde8de", "noteBorderColor": "#c3c2b7", "actorLineColor": "#c3c2b7"}}}%%
@@ -1185,7 +1185,7 @@ sequenceDiagram
     L->>UI: answer and unit
     UI->>PE: check(value, unit)
     PE->>OS: units, mal-rules, tolerances
-    Note over PE: safe_eval evaluates<br/>each mal-rule
+    Note over PE: compares the answer with<br/>the mal-rule values that<br/>safe_eval computed when<br/>the problem was made
     PE-->>UI: result, diagnosis
     UI->>SM: record_outcome(unaided?)
     Note over SM: knowledge-tracing<br/>update

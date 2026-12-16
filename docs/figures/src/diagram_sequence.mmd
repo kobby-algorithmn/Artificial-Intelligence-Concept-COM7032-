@@ -1,4 +1,4 @@
-%%{init: {"theme": "base", "sequence": {"actorMargin": 34, "messageMargin": 26, "boxMargin": 6, "noteMargin": 8, "width": 118, "height": 44},
+%%{init: {"theme": "base", "sequence": {"actorMargin": 34, "messageMargin": 26, "boxMargin": 6, "noteMargin": 24, "width": 118, "height": 44},
       "themeVariables": {"fontFamily": "Inter, Helvetica, Arial", "fontSize": "17px", "primaryColor": "#e3eefc",
       "primaryBorderColor": "#c3c2b7", "primaryTextColor": "#0b0b0b", "lineColor": "#52514e", "signalColor": "#52514e",
       "signalTextColor": "#0b0b0b", "noteBkgColor": "#fde8de", "noteBorderColor": "#c3c2b7", "actorLineColor": "#c3c2b7"}}}%%
@@ -14,7 +14,7 @@ sequenceDiagram
     L->>UI: answer and unit
     UI->>PE: check(value, unit)
     PE->>OS: units, mal-rules, tolerances
-    Note over PE: safe_eval evaluates<br/>each mal-rule
+    Note over PE: compares the answer with<br/>the mal-rule values that<br/>safe_eval computed when<br/>the problem was made
     PE-->>UI: result, diagnosis
     UI->>SM: record_outcome(unaided?)
     Note over SM: knowledge-tracing<br/>update
