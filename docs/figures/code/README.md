@@ -17,6 +17,10 @@ each image is exactly as high as its number of lines.
 The earlier screenshots (full-window Snipping Tool captures of 12–13 December 2026) remain in the history
 of this folder.
 
+`code-astar` was added on 16 December 2026 in the same way, with two differences that change neither the
+font nor the line height: the editor pane was not maximised, and the file was opened from a copy outside
+the clone that is identical to the repository's `jouletutor/search.py` (SHA-256 5d017f19c4072834…).
+
 | Figure id | File | Lines | Grab | Crop box in the grab (x0, y0, x1, y1) | SHA-256 |
 |---|---|---|---|---|---|
 | code-template | `ontology/content_pedagogy.py` | 236–246 | grab_14.png | 288, 492, 1217, 657 | 7a8747315fdf2bbe… |
@@ -59,3 +63,4 @@ of this folder.
 | code-evaluate | `jouletutor/safe_eval.py` | 73–95 | grab_39.png | 288, 462, 1056, 807 | 8b5b3e9498101c2c… |
 | code-storage | `jouletutor/storage.py` | 22–41 | grab_40.png | 288, 432, 1147, 732 | daf0baa6877cad2d… |
 | code-erasure | `jouletutor/storage.py` | 248–252 | grab_41.png | 288, 897, 1049, 972 | f21531f00b9fd49b… |
+| code-astar | `jouletutor/search.py` | 66–92 | capture_search_astar.png | 8, 267, 873, 672 | fdc8ed2aded82ca7… |

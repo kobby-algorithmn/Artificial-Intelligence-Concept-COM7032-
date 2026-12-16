@@ -25,6 +25,8 @@ the screen captures they were made from (`docs/figures/`) are left out of it.
 * **Tutor chat.** Answers are grounded in ontology facts and list them; input and output guards block
   instruction-override attempts and stop the chat from giving away answers. It works offline; a language
   model is optional.
+* **Route to a goal.** On the progress page the learner chooses a concept to reach; A* search over the
+  prerequisites in the ontology plans the cheapest order of study and states the least practice needed.
 * **Ontology explorer.** Competency questions, inferred knowledge, the learner model and a read-only SPARQL
   console.
 * **Appearance.** A Light / Night switch in the sidebar; the choice survives signing out and lasts until the
@@ -36,7 +38,7 @@ the screen captures they were made from (`docs/figures/`) are left out of it.
 | Assessment | 44 problem templates, 17 conceptual questions, 31 misconceptions |
 | Ontology | 70 classes, 49 object and 54 data properties, 1,011 individuals, 2 SWRL rules, 8,365 axioms |
 | Checks | consistent (HermiT), within the OWL 2 DL profile (OWL API), all 14 competency questions answered |
-| Tests | 280 automated tests |
+| Tests | 292 automated tests |
 
 ## Quick start
 
@@ -91,7 +93,7 @@ the interactive check used Protégé 5.6.9 with HermiT 1.4.3.456 and OWL API 4.5
 |---|---|
 | `ontology/` | `jouletutor.owl`; the build script and its two data modules; `reason.py` (HermiT) and `tools/OwlCheck.java` (OWL API validation); the inference cache |
 | `app.py` | Streamlit interface: pathway, lessons, practice, progress, tutor chat, ontology explorer, privacy |
-| `jouletutor/` | Ontology service (loading, reasoning, SPARQL, learner model), problem engine and evaluator, diagrams, student model, tutoring policy, tutor chat, storage, simulation, competency questions |
+| `jouletutor/` | Ontology service (loading, reasoning, SPARQL, learner model), problem engine and evaluator, diagrams, student model, tutoring policy, search (A* route planner, breadth-first formula probe), tutor chat, storage, simulation, competency questions |
 | `tests/` | Automated tests |
 | `evaluation/` | Evaluation, figure, screenshot and accessibility scripts; results and Protégé session logs in `evaluation/results/` |
 | `docs/` | Figures and screenshots used in the report (Protégé screen captures in `docs/figures/protege/`); notes on measurements |
