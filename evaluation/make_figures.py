@@ -715,15 +715,16 @@ def feature_matrix():
         ("Rimac (Katz et al., 2021)", [2, 2, 1, 2, 0, 1, 0, 2]),
         ("Physics Playground (Shute et al., 2021)", [2, 2, 2, 1, 0, 0, 0, 2]),
         ("NewtBot (Lieb and Goel, 2024)", [0, 0, 0, 0, 0, 2, 0, 0]),
-        ("Physics-STAR (Jiang and Jiang, 2024)", [0, 0, 0, 1, 1, 2, 0, 1]),
-        ("Ethel (Kortemeyer, 2024)", [1, 0, 0, 0, 0, 2, 0, 0]),
         ("PS2 Pal (Kestin et al., 2025)", [1, 0, 0, 1, 0, 2, 0, 2]),
         ("Socratic chatbot (Hashmi and Rebello, 2025)", [0, 0, 0, 1, 0, 2, 0, 0]),
         ("JouleTutor (this project)", [2, 2, 2, 2, 2, 1, 2, 0]),
     ]
     fills, marks = {0: "white", 1: "#cde2fb", 2: "#5598e7"}, {0: "○", 1: "◐", 2: "●"}
-    fig = plt.figure(figsize=(7.0, 4.6))
-    ax = fig.add_axes([0.385, 0.09, 0.50, 0.63])
+    # Fixed row height and margins (inches), so the cells keep their shape whatever the number of rows.
+    row_h, bottom, top = 0.362, 0.414, 1.288
+    height = bottom + top + row_h * len(rows)
+    fig = plt.figure(figsize=(7.0, height))
+    ax = fig.add_axes([0.385, bottom / height, 0.50, row_h * len(rows) / height])
     for i, (name, scores) in enumerate(rows):
         y = len(rows) - 1 - i
         for j, s in enumerate(scores):
@@ -768,7 +769,7 @@ def feature_matrix():
     ax.axis("off")
     fig.text(
         0.02,
-        0.03,
+        0.138 / height,
         "●  reported as a core feature      ◐  partly, or in a limited form      ○  not reported in the cited source",
         fontsize=8,
         color=INK2,
