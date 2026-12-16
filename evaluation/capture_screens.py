@@ -56,6 +56,22 @@ def shot_diagram(page: Page, name: str) -> None:
     page.wait_for_timeout(300)
 
 
+def shot_route(page: Page, name: str) -> None:
+    """Screenshot the main column from the route planner's heading to the end of its caption."""
+    page.set_viewport_size({"width": 1440, "height": 2600})
+    page.wait_for_timeout(700)
+    box = page.evaluate("""() => {
+        const main = document.querySelector('[data-testid="stMainBlockContainer"]').getBoundingClientRect();
+        const head = [...document.querySelectorAll('h5')].find(h => h.textContent.includes('Plan a route'))
+                         .getBoundingClientRect();
+        const note = [...document.querySelectorAll('[data-testid="stCaptionContainer"]')]
+                         .find(c => c.textContent.includes('A* search')).getBoundingClientRect();
+        return {x: main.left + 40, y: head.top - 16, width: main.width - 80, height: note.bottom - head.top + 22}; }""")
+    page.screenshot(path=f"{OUT}/{name}.png", clip=box)
+    page.set_viewport_size({"width": 1440, "height": 900})
+    page.wait_for_timeout(300)
+
+
 def nav(page: Page, label: str) -> None:
     page.locator("section[data-testid='stSidebar'] label").filter(has_text=label).click()
     page.wait_for_timeout(WAIT)
@@ -158,6 +174,7 @@ def main() -> None:
         nav(page, "Progress")
         page.wait_for_timeout(1500)
         shot(page, "12_dashboard")
+        shot_route(page, "18_route_planner")
 
         # ---------------- ontology explorer -------------------------------------------------------------
         nav(page, "Ontology explorer")

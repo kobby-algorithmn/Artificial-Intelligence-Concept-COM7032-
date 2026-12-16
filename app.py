@@ -909,6 +909,8 @@ def page_progress(kb, policy, store) -> None:
         else:
             st.write("No misconceptions have been diagnosed so far.")
 
+    route_panel(kb, state)
+
     if n:
         attempts["n"] = range(1, n + 1)
         attempts["Concept"] = attempts["concept"].map(lambda c: kb.concepts[c].label)
@@ -982,6 +984,42 @@ def page_progress(kb, policy, store) -> None:
         )
     else:
         st.info("Charts appear here once the first item has been completed.")
+
+
+def route_panel(kb, state) -> None:
+    """A route to a concept the learner chooses, planned by A* search over the prerequisite graph."""
+    from jouletutor.search import plan_route  # imported here so the line numbers shown in the report stay fixed
+
+    st.markdown("##### Plan a route to a goal")
+    order = [c.id for c in sorted(kb.concepts.values(), key=lambda c: c.seq)]
+    open_goals = [cid for cid in order if state.concepts[cid].p < kb.policy.mastery]
+    goal = st.selectbox(
+        "Concept you want to reach",
+        order,
+        index=order.index(open_goals[-1]) if open_goals else len(order) - 1,
+        format_func=lambda cid: kb.concepts[cid].label,
+        key="route_goal",
+    )
+    route = plan_route(kb, {cid: cs.p for cid, cs in state.concepts.items()}, goal)
+    if not route.steps:
+        st.success(f"{kb.concepts[goal].label} is already mastered.")
+        return
+    st.table(
+        pd.DataFrame(
+            {
+                "Step": [str(i) for i in range(1, len(route.steps) + 1)],  # text, so the step is shown
+                "Concept": [kb.concepts[s.concept].label for s in route.steps],
+                "Mastery now": [pct(s.p_now) for s in route.steps],
+                "Correct answers needed": [f"at least {s.items}" for s in route.steps],
+            }
+        ).set_index("Step")
+    )
+    st.caption(
+        f"At least {route.total_items} correct answers in all. The route was planned by A* search over the "
+        f"prerequisite graph in the ontology ({route.expanded} states expanded, against {route.expanded_ucs} "
+        "for uniform-cost search). The count assumes every answer is correct and unaided, so real practice "
+        "takes longer."
+    )
 
 
 # --------------------------------------------------------------------------- page: ask the tutor
