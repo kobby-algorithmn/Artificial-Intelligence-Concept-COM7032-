@@ -17,7 +17,7 @@ Sections
   6  student-model calibration and mastery-threshold trade-off
   7  tutor chat: retrieval, guard-rails, answer-leak red team (offline)
   8  user-interface response times (headless)
-  9  automated test suite
+  9  automated test suite (10: search, the A* route planner and the breadth-first formula probe)
 """
 
 from __future__ import annotations
@@ -983,6 +983,143 @@ def tests_section() -> dict:
     return out
 
 
+# ---------------------------------------------------------------------------------- 10 search
+# Why the formula probe found no plan, or a wrong one, for some problems: own analysis of each problem against
+# the ontology.  The diagnosis is then tested by adding the missing links to a copy of the knowledge base and
+# running the probe again.  The section fails if the probe, the diagnosis or the repair gives other results.
+PROBE_CAUSES = {
+    "link": "a link the ontology could state but does not: a weight or a force component is a force, a distance "
+    "is the size of a displacement, h = L sin theta, or the angle that the wording implies",
+    "component": "the formula needs a particular component of a weight on a slope, not the weight itself",
+    "two_values": "two values of one kind of quantity: initial and final, input and output, or one speed in two units",
+}
+PROBE_CAUSE_OF = {
+    **dict.fromkeys(["WAF_2", "WAG_3", "WCF_1", "WCF_4", "WET_3"], "link"),
+    **dict.fromkeys(["FC_3", "PFV_3", "WAF_3"], "component"),
+    **dict.fromkeys(
+        ["COE_1", "COE_2", "COE_3", "COE_4", "EFF_1", "EFF_2", "EFF_3", "RP_2", "RP_3", "WET_1", "WET_2", "WET_4"],
+        "two_values",
+    ),
+}
+PROBE_WRONG_PLAN = {"EFF_3", "RP_2", "RP_3", "WET_2"}  # plans that would give a wrong answer if followed
+PROBE_EQUIVALENT = {"GPE_3"}  # work against gravity used in place of the potential-energy formula
+# The repair: three links between kinds of quantity, one formula, and the angle implied by four problems' wording
+# (a horizontal push at 0 degrees, a braking force at 180 degrees)
+REPAIR_KINDS = {"Weight": ("Force",), "ForceComponent": ("Force",), "Distance": ("Displacement",), "Displacement": ("Distance",)}
+REPAIR_ANGLE_GIVEN = {"WCF_1", "WCF_4", "WET_3", "WET_4"}
+
+
+def repair_probe(kb, probe: dict) -> dict:
+    """Run the probe again on a copy of the knowledge base with the missing links added."""
+    from dataclasses import replace
+    from types import SimpleNamespace
+
+    from jouletutor.ontology_service import Formula, Parameter
+    from jouletutor.search import plan_formulas
+
+    height = Formula("HeightOnSlopeFormula", "h = L sin θ", "", "L*sin(theta)", "", "Height", ("Angle", "Distance"))
+    copy = SimpleNamespace(formulas={**kb.formulas, height.id: height}, quantities=kb.quantities, constants=kb.constants)
+    angle = Parameter("theta", "Angle", "degree", None, None, None, ())
+    changed = {}
+    for iid, v in probe.items():
+        item = kb.numeric_items[iid]
+        if iid in REPAIR_ANGLE_GIVEN:
+            item = replace(item, params=item.params + (angle,))
+        p = plan_formulas(copy, item, kinds=REPAIR_KINDS)
+        plan = None if p.steps is None else [f"{f} -> {q}" for f, q in p.steps]
+        if plan != v["plan"]:
+            assert v["verdict"] in ("no plan", "wrong plan"), f"the repair changed a valid plan: {iid}"
+            changed[iid] = plan
+    assert set(changed) == {k for k, c in PROBE_CAUSE_OF.items() if c in ("link", "component")}, sorted(changed)
+    return dict(
+        plans=changed,
+        valid=sorted(k for k in changed if PROBE_CAUSE_OF[k] == "link"),
+        wrong=sorted(k for k in changed if PROBE_CAUSE_OF[k] == "component"),
+    )
+
+
+def search_section(kb) -> dict:
+    from jouletutor.search import plan_formulas, plan_route
+
+    reps = 50
+    fresh = {cid: c.prior for cid, c in kb.concepts.items()}
+    order = sorted(kb.concepts, key=lambda c: kb.concepts[c].seq)
+    routes = {}
+    for cid in order:
+        r = plan_route(kb, fresh, cid)
+        routes[cid] = dict(
+            steps=len(r.steps),
+            items=r.total_items,
+            expanded_astar=r.expanded,
+            expanded_ucs=r.expanded_ucs,
+            states=r.states,
+            route=[s.concept for s in r.steps],
+        )
+    t0 = time.perf_counter()
+    for _ in range(reps):
+        for cid in order:
+            plan_route(kb, fresh, cid)
+    route_ms = (time.perf_counter() - t0) * 1000 / (reps * len(order))
+
+    probe = {}
+    for it in sorted(kb.numeric_items.values(), key=lambda i: i.id):
+        bfs, dfs = plan_formulas(kb, it), plan_formulas(kb, it, strategy="dfs")
+        used = None if bfs.steps is None else sorted({f for f, _ in bfs.steps})
+        if bfs.steps is None:
+            verdict = "no plan"
+        elif it.id in PROBE_WRONG_PLAN:
+            verdict = "wrong plan"
+        elif used == sorted(it.formulas):
+            verdict = "authored formulas"
+        elif it.id in PROBE_EQUIVALENT:
+            verdict = "equivalent formula"
+        else:
+            raise AssertionError(f"unclassified plan for {it.id}: {used}")
+        probe[it.id] = dict(
+            verdict=verdict,
+            cause=PROBE_CAUSE_OF.get(it.id),
+            steps=None if bfs.steps is None else len(bfs.steps),
+            dfs_steps=None if dfs.steps is None else len(dfs.steps),
+            expanded=bfs.expanded,
+            authored_formulas=len(it.formulas),
+            plan=None if bfs.steps is None else [f"{f} -> {q}" for f, q in bfs.steps],
+        )
+    assert set(PROBE_CAUSE_OF) == {k for k, v in probe.items() if v["verdict"] in ("no plan", "wrong plan")}
+    t0 = time.perf_counter()
+    for _ in range(reps):
+        for it in kb.numeric_items.values():
+            plan_formulas(kb, it)
+    probe_ms = (time.perf_counter() - t0) * 1000 / (reps * len(kb.numeric_items))
+
+    def count(verdict):
+        return sum(v["verdict"] == verdict for v in probe.values())
+
+    multi = [k for k, v in probe.items() if v["authored_formulas"] >= 2]
+    causes = [v["cause"] for v in probe.values() if v["cause"]]
+    return dict(
+        routes=routes,
+        route_ms=route_ms,
+        max_states=max(r["states"] for r in routes.values()),
+        probe=probe,
+        probe_ms=probe_ms,
+        causes=PROBE_CAUSES,
+        repair=repair_probe(kb, probe),
+        counts=dict(
+            items=len(probe),
+            planned=len(probe) - count("no plan"),
+            authored=count("authored formulas"),
+            equivalent=count("equivalent formula"),
+            wrong=count("wrong plan"),
+            no_plan=count("no plan"),
+            by_cause={c: causes.count(c) for c in PROBE_CAUSES},
+            multi_step=len(multi),
+            multi_step_valid=sum(probe[k]["verdict"] in ("authored formulas", "equivalent formula") for k in multi),
+            dfs_longer=[k for k, v in probe.items() if v["steps"] is not None and v["dfs_steps"] > v["steps"]],
+            max_expanded=max(v["expanded"] for v in probe.values()),
+        ),
+    )
+
+
 # ---------------------------------------------------------------------------------- main
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run the JouleTutor evaluation.")
@@ -1037,6 +1174,7 @@ def main() -> None:
         "simulation": simulation,
         "chat": lambda: chat_section(kb, engine, args.quick),
         "interface": lambda: interface_section(args.quick),
+        "search": lambda: search_section(kb),
         "tests": tests_section,
     }
     for number, (name, compute) in enumerate(sections.items(), start=1):

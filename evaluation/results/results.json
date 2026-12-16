@@ -1,11 +1,11 @@
 {
  "meta": {
-  "generated": "2026-12-08 23:25:47",
+  "generated": "2026-12-16 13:56:25",
   "quick": false,
   "python": "3.13.18",
-  "platform": "Linux-6.18.44-fc-v1362-x86_64-with-glibc2.39",
+  "platform": "Linux-6.18.44-fc-v2641-x86_64-with-glibc2.39",
   "cpu_count": 2,
-  "java": "openjdk version \"21.0.12.1\" 2026-08-18",
+  "java": "openjdk version \"21.0.13.1\" 2026-11-17",
   "versions": {
    "streamlit": "1.67.0",
    "pandas": "3.0.5",
@@ -14,7 +14,7 @@
    "scipy": "1.18.1",
    "owlready2": "0.51"
   },
-  "duration_s": 1234.859
+  "duration_s": 1287.5291
  },
  "ontology": {
   "statistics": {
@@ -6618,48 +6618,48 @@
   }
  },
  "interface": {
-  "first_render_including_ontology_load_s": 0.7574,
+  "first_render_including_ontology_load_s": 0.4066,
   "page_rerun_ms": {
    "My pathway": {
-    "median": 71.0092,
-    "max": 108.2658,
+    "median": 49.8188,
+    "max": 53.6614,
     "n": 7
    },
    "Learn": {
-    "median": 68.0983,
-    "max": 106.6935,
+    "median": 47.3259,
+    "max": 50.9223,
     "n": 7
    },
    "Practise": {
-    "median": 64.4206,
-    "max": 90.1251,
+    "median": 43.7408,
+    "max": 46.0219,
     "n": 7
    },
    "Progress": {
-    "median": 153.7093,
-    "max": 211.562,
+    "median": 105.0947,
+    "max": 136.2296,
     "n": 7
    },
    "Ask the tutor": {
-    "median": 63.7392,
-    "max": 102.0367,
+    "median": 45.1736,
+    "max": 46.5175,
     "n": 7
    },
    "Ontology explorer": {
-    "median": 83.1772,
-    "max": 263.1776,
+    "median": 52.9016,
+    "max": 59.4971,
     "n": 7
    },
    "About and privacy": {
-    "median": 62.711,
-    "max": 103.3278,
+    "median": 44.4271,
+    "max": 45.0837,
     "n": 7
    }
   }
  },
  "tests": {
   "exit_code": 0,
-  "wall_s": 38.2845,
+  "wall_s": 24.0878,
   "by_module": {
    "test_app": {
     "tests": 6,
@@ -6691,6 +6691,11 @@
     "failed": 0,
     "skipped": 0
    },
+   "test_search": {
+    "tests": 12,
+    "failed": 0,
+    "skipped": 0
+   },
    "test_simulation": {
     "tests": 5,
     "failed": 0,
@@ -6707,12 +6712,12 @@
     "skipped": 0
    }
   },
-  "total": 280,
+  "total": 292,
   "failed": 0,
   "skipped": 0,
   "coverage": {
-   "total_percent": 97.0012,
-   "statements": 1734,
+   "total_percent": 97.0905,
+   "statements": 1856,
    "by_file": {
     "__init__.py": 100.0,
     "competency.py": 100.0,
@@ -6723,11 +6728,708 @@
     "ontology_service.py": 97.7887,
     "problem_engine.py": 93.0233,
     "safe_eval.py": 96.7213,
+    "search.py": 98.3607,
     "simulation.py": 98.8235,
     "storage.py": 100.0,
     "student_model.py": 100.0,
     "tutor_policy.py": 98.8372
    }
+  }
+ },
+ "search": {
+  "routes": {
+   "KC_ForceComponents": {
+    "steps": 1,
+    "items": 2,
+    "expanded_astar": 1,
+    "expanded_ucs": 1,
+    "states": 2,
+    "route": [
+     "KC_ForceComponents"
+    ]
+   },
+   "KC_WorkByConstantForce": {
+    "steps": 2,
+    "items": 4,
+    "expanded_astar": 2,
+    "expanded_ucs": 2,
+    "states": 3,
+    "route": [
+     "KC_ForceComponents",
+     "KC_WorkByConstantForce"
+    ]
+   },
+   "KC_WorkAgainstGravity": {
+    "steps": 3,
+    "items": 6,
+    "expanded_astar": 3,
+    "expanded_ucs": 3,
+    "states": 4,
+    "route": [
+     "KC_ForceComponents",
+     "KC_WorkByConstantForce",
+     "KC_WorkAgainstGravity"
+    ]
+   },
+   "KC_WorkAgainstFriction": {
+    "steps": 3,
+    "items": 6,
+    "expanded_astar": 3,
+    "expanded_ucs": 3,
+    "states": 4,
+    "route": [
+     "KC_ForceComponents",
+     "KC_WorkByConstantForce",
+     "KC_WorkAgainstFriction"
+    ]
+   },
+   "KC_KineticEnergy": {
+    "steps": 1,
+    "items": 2,
+    "expanded_astar": 1,
+    "expanded_ucs": 1,
+    "states": 2,
+    "route": [
+     "KC_KineticEnergy"
+    ]
+   },
+   "KC_GravitationalPotentialEnergy": {
+    "steps": 4,
+    "items": 8,
+    "expanded_astar": 4,
+    "expanded_ucs": 4,
+    "states": 5,
+    "route": [
+     "KC_ForceComponents",
+     "KC_WorkByConstantForce",
+     "KC_WorkAgainstGravity",
+     "KC_GravitationalPotentialEnergy"
+    ]
+   },
+   "KC_WorkEnergyTheorem": {
+    "steps": 4,
+    "items": 8,
+    "expanded_astar": 4,
+    "expanded_ucs": 6,
+    "states": 7,
+    "route": [
+     "KC_ForceComponents",
+     "KC_WorkByConstantForce",
+     "KC_KineticEnergy",
+     "KC_WorkEnergyTheorem"
+    ]
+   },
+   "KC_ConservationOfMechanicalEnergy": {
+    "steps": 6,
+    "items": 12,
+    "expanded_astar": 6,
+    "expanded_ucs": 10,
+    "states": 11,
+    "route": [
+     "KC_ForceComponents",
+     "KC_WorkByConstantForce",
+     "KC_WorkAgainstGravity",
+     "KC_KineticEnergy",
+     "KC_GravitationalPotentialEnergy",
+     "KC_ConservationOfMechanicalEnergy"
+    ]
+   },
+   "KC_PowerAsRateOfWork": {
+    "steps": 3,
+    "items": 6,
+    "expanded_astar": 3,
+    "expanded_ucs": 3,
+    "states": 4,
+    "route": [
+     "KC_ForceComponents",
+     "KC_WorkByConstantForce",
+     "KC_PowerAsRateOfWork"
+    ]
+   },
+   "KC_PowerForceVelocity": {
+    "steps": 4,
+    "items": 8,
+    "expanded_astar": 4,
+    "expanded_ucs": 4,
+    "states": 5,
+    "route": [
+     "KC_ForceComponents",
+     "KC_WorkByConstantForce",
+     "KC_PowerAsRateOfWork",
+     "KC_PowerForceVelocity"
+    ]
+   },
+   "KC_Efficiency": {
+    "steps": 4,
+    "items": 8,
+    "expanded_astar": 4,
+    "expanded_ucs": 4,
+    "states": 5,
+    "route": [
+     "KC_ForceComponents",
+     "KC_WorkByConstantForce",
+     "KC_PowerAsRateOfWork",
+     "KC_Efficiency"
+    ]
+   },
+   "KC_WorkByTorque": {
+    "steps": 3,
+    "items": 7,
+    "expanded_astar": 3,
+    "expanded_ucs": 3,
+    "states": 4,
+    "route": [
+     "KC_ForceComponents",
+     "KC_WorkByConstantForce",
+     "KC_WorkByTorque"
+    ]
+   },
+   "KC_RotationalPower": {
+    "steps": 6,
+    "items": 14,
+    "expanded_astar": 6,
+    "expanded_ucs": 8,
+    "states": 9,
+    "route": [
+     "KC_ForceComponents",
+     "KC_WorkByConstantForce",
+     "KC_WorkByTorque",
+     "KC_PowerAsRateOfWork",
+     "KC_PowerForceVelocity",
+     "KC_RotationalPower"
+    ]
+   }
+  },
+  "route_ms": 0.0286,
+  "max_states": 11,
+  "probe": {
+   "COE_1": {
+    "verdict": "no plan",
+    "cause": "two_values",
+    "steps": null,
+    "dfs_steps": null,
+    "expanded": 16,
+    "authored_formulas": 1,
+    "plan": null
+   },
+   "COE_2": {
+    "verdict": "no plan",
+    "cause": "two_values",
+    "steps": null,
+    "dfs_steps": null,
+    "expanded": 2,
+    "authored_formulas": 1,
+    "plan": null
+   },
+   "COE_3": {
+    "verdict": "no plan",
+    "cause": "two_values",
+    "steps": null,
+    "dfs_steps": null,
+    "expanded": 2,
+    "authored_formulas": 1,
+    "plan": null
+   },
+   "COE_4": {
+    "verdict": "no plan",
+    "cause": "two_values",
+    "steps": null,
+    "dfs_steps": null,
+    "expanded": 32,
+    "authored_formulas": 2,
+    "plan": null
+   },
+   "EFF_1": {
+    "verdict": "no plan",
+    "cause": "two_values",
+    "steps": null,
+    "dfs_steps": null,
+    "expanded": 2,
+    "authored_formulas": 1,
+    "plan": null
+   },
+   "EFF_2": {
+    "verdict": "no plan",
+    "cause": "two_values",
+    "steps": null,
+    "dfs_steps": null,
+    "expanded": 8,
+    "authored_formulas": 2,
+    "plan": null
+   },
+   "EFF_3": {
+    "verdict": "wrong plan",
+    "cause": "two_values",
+    "steps": 0,
+    "dfs_steps": 0,
+    "expanded": 0,
+    "authored_formulas": 1,
+    "plan": []
+   },
+   "FC_1": {
+    "verdict": "authored formulas",
+    "cause": null,
+    "steps": 1,
+    "dfs_steps": 1,
+    "expanded": 1,
+    "authored_formulas": 1,
+    "plan": [
+     "ForceComponentFormula -> ForceComponent"
+    ]
+   },
+   "FC_2": {
+    "verdict": "authored formulas",
+    "cause": null,
+    "steps": 1,
+    "dfs_steps": 1,
+    "expanded": 1,
+    "authored_formulas": 1,
+    "plan": [
+     "ForceComponentFormula -> ForceComponent"
+    ]
+   },
+   "FC_3": {
+    "verdict": "no plan",
+    "cause": "component",
+    "steps": null,
+    "dfs_steps": null,
+    "expanded": 4,
+    "authored_formulas": 2,
+    "plan": null
+   },
+   "GPE_1": {
+    "verdict": "authored formulas",
+    "cause": null,
+    "steps": 1,
+    "dfs_steps": 1,
+    "expanded": 1,
+    "authored_formulas": 1,
+    "plan": [
+     "GravitationalPEFormula -> GravitationalPotentialEnergy"
+    ]
+   },
+   "GPE_2": {
+    "verdict": "authored formulas",
+    "cause": null,
+    "steps": 1,
+    "dfs_steps": 1,
+    "expanded": 1,
+    "authored_formulas": 1,
+    "plan": [
+     "GravitationalPEFormula -> GravitationalPotentialEnergy"
+    ]
+   },
+   "GPE_3": {
+    "verdict": "equivalent formula",
+    "cause": null,
+    "steps": 1,
+    "dfs_steps": 1,
+    "expanded": 1,
+    "authored_formulas": 1,
+    "plan": [
+     "WorkAgainstGravityFormula -> Height"
+    ]
+   },
+   "KE_1": {
+    "verdict": "authored formulas",
+    "cause": null,
+    "steps": 1,
+    "dfs_steps": 1,
+    "expanded": 1,
+    "authored_formulas": 1,
+    "plan": [
+     "KineticEnergyFormula -> KineticEnergy"
+    ]
+   },
+   "KE_2": {
+    "verdict": "authored formulas",
+    "cause": null,
+    "steps": 1,
+    "dfs_steps": 1,
+    "expanded": 1,
+    "authored_formulas": 1,
+    "plan": [
+     "KineticEnergyFormula -> KineticEnergy"
+    ]
+   },
+   "KE_3": {
+    "verdict": "authored formulas",
+    "cause": null,
+    "steps": 1,
+    "dfs_steps": 1,
+    "expanded": 1,
+    "authored_formulas": 1,
+    "plan": [
+     "KineticEnergyFormula -> Speed"
+    ]
+   },
+   "PFV_1": {
+    "verdict": "authored formulas",
+    "cause": null,
+    "steps": 1,
+    "dfs_steps": 1,
+    "expanded": 1,
+    "authored_formulas": 1,
+    "plan": [
+     "PowerVelocityFormula -> Power"
+    ]
+   },
+   "PFV_2": {
+    "verdict": "authored formulas",
+    "cause": null,
+    "steps": 1,
+    "dfs_steps": 1,
+    "expanded": 1,
+    "authored_formulas": 1,
+    "plan": [
+     "PowerVelocityFormula -> Force"
+    ]
+   },
+   "PFV_3": {
+    "verdict": "no plan",
+    "cause": "component",
+    "steps": null,
+    "dfs_steps": null,
+    "expanded": 24,
+    "authored_formulas": 2,
+    "plan": null
+   },
+   "PFV_4": {
+    "verdict": "authored formulas",
+    "cause": null,
+    "steps": 1,
+    "dfs_steps": 1,
+    "expanded": 1,
+    "authored_formulas": 1,
+    "plan": [
+     "PowerVelocityFormula -> Power"
+    ]
+   },
+   "PWR_1": {
+    "verdict": "authored formulas",
+    "cause": null,
+    "steps": 1,
+    "dfs_steps": 1,
+    "expanded": 1,
+    "authored_formulas": 1,
+    "plan": [
+     "PowerDefinitionFormula -> Power"
+    ]
+   },
+   "PWR_2": {
+    "verdict": "authored formulas",
+    "cause": null,
+    "steps": 2,
+    "dfs_steps": 2,
+    "expanded": 5,
+    "authored_formulas": 2,
+    "plan": [
+     "WorkAgainstGravityFormula -> Work",
+     "PowerDefinitionFormula -> Power"
+    ]
+   },
+   "PWR_3": {
+    "verdict": "authored formulas",
+    "cause": null,
+    "steps": 2,
+    "dfs_steps": 2,
+    "expanded": 5,
+    "authored_formulas": 2,
+    "plan": [
+     "WorkAgainstGravityFormula -> Work",
+     "PowerDefinitionFormula -> Power"
+    ]
+   },
+   "PWR_4": {
+    "verdict": "authored formulas",
+    "cause": null,
+    "steps": 1,
+    "dfs_steps": 1,
+    "expanded": 1,
+    "authored_formulas": 1,
+    "plan": [
+     "PowerDefinitionFormula -> Work"
+    ]
+   },
+   "RP_1": {
+    "verdict": "authored formulas",
+    "cause": null,
+    "steps": 1,
+    "dfs_steps": 1,
+    "expanded": 1,
+    "authored_formulas": 1,
+    "plan": [
+     "RotationalPowerFormula -> Power"
+    ]
+   },
+   "RP_2": {
+    "verdict": "wrong plan",
+    "cause": "two_values",
+    "steps": 1,
+    "dfs_steps": 1,
+    "expanded": 1,
+    "authored_formulas": 2,
+    "plan": [
+     "RotationalPowerFormula -> Power"
+    ]
+   },
+   "RP_3": {
+    "verdict": "wrong plan",
+    "cause": "two_values",
+    "steps": 1,
+    "dfs_steps": 1,
+    "expanded": 1,
+    "authored_formulas": 2,
+    "plan": [
+     "RotationalPowerFormula -> Torque"
+    ]
+   },
+   "WAF_1": {
+    "verdict": "authored formulas",
+    "cause": null,
+    "steps": 1,
+    "dfs_steps": 1,
+    "expanded": 1,
+    "authored_formulas": 1,
+    "plan": [
+     "FrictionWorkFormula -> DissipatedEnergy"
+    ]
+   },
+   "WAF_2": {
+    "verdict": "no plan",
+    "cause": "link",
+    "steps": null,
+    "dfs_steps": null,
+    "expanded": 4,
+    "authored_formulas": 2,
+    "plan": null
+   },
+   "WAF_3": {
+    "verdict": "no plan",
+    "cause": "component",
+    "steps": null,
+    "dfs_steps": null,
+    "expanded": 4,
+    "authored_formulas": 3,
+    "plan": null
+   },
+   "WAG_1": {
+    "verdict": "authored formulas",
+    "cause": null,
+    "steps": 1,
+    "dfs_steps": 1,
+    "expanded": 1,
+    "authored_formulas": 1,
+    "plan": [
+     "WorkAgainstGravityFormula -> Work"
+    ]
+   },
+   "WAG_2": {
+    "verdict": "authored formulas",
+    "cause": null,
+    "steps": 1,
+    "dfs_steps": 1,
+    "expanded": 1,
+    "authored_formulas": 1,
+    "plan": [
+     "WorkAgainstGravityFormula -> Work"
+    ]
+   },
+   "WAG_3": {
+    "verdict": "no plan",
+    "cause": "link",
+    "steps": null,
+    "dfs_steps": null,
+    "expanded": 4,
+    "authored_formulas": 2,
+    "plan": null
+   },
+   "WBT_1": {
+    "verdict": "authored formulas",
+    "cause": null,
+    "steps": 1,
+    "dfs_steps": 1,
+    "expanded": 1,
+    "authored_formulas": 1,
+    "plan": [
+     "TorqueWorkFormula -> Work"
+    ]
+   },
+   "WBT_2": {
+    "verdict": "authored formulas",
+    "cause": null,
+    "steps": 1,
+    "dfs_steps": 1,
+    "expanded": 1,
+    "authored_formulas": 1,
+    "plan": [
+     "TorqueWorkFormula -> Work"
+    ]
+   },
+   "WBT_3": {
+    "verdict": "authored formulas",
+    "cause": null,
+    "steps": 1,
+    "dfs_steps": 1,
+    "expanded": 1,
+    "authored_formulas": 1,
+    "plan": [
+     "TorqueWorkFormula -> Work"
+    ]
+   },
+   "WCF_1": {
+    "verdict": "no plan",
+    "cause": "link",
+    "steps": null,
+    "dfs_steps": null,
+    "expanded": 4,
+    "authored_formulas": 1,
+    "plan": null
+   },
+   "WCF_2": {
+    "verdict": "authored formulas",
+    "cause": null,
+    "steps": 1,
+    "dfs_steps": 1,
+    "expanded": 1,
+    "authored_formulas": 1,
+    "plan": [
+     "WorkFormula -> Work"
+    ]
+   },
+   "WCF_3": {
+    "verdict": "authored formulas",
+    "cause": null,
+    "steps": 1,
+    "dfs_steps": 1,
+    "expanded": 1,
+    "authored_formulas": 1,
+    "plan": [
+     "WorkFormula -> Work"
+    ]
+   },
+   "WCF_4": {
+    "verdict": "no plan",
+    "cause": "link",
+    "steps": null,
+    "dfs_steps": null,
+    "expanded": 2,
+    "authored_formulas": 1,
+    "plan": null
+   },
+   "WET_1": {
+    "verdict": "no plan",
+    "cause": "two_values",
+    "steps": null,
+    "dfs_steps": null,
+    "expanded": 12,
+    "authored_formulas": 1,
+    "plan": null
+   },
+   "WET_2": {
+    "verdict": "wrong plan",
+    "cause": "two_values",
+    "steps": 2,
+    "dfs_steps": 3,
+    "expanded": 3,
+    "authored_formulas": 1,
+    "plan": [
+     "KineticEnergyFormula -> KineticEnergy",
+     "WorkEnergyTheoremFormula -> Work"
+    ]
+   },
+   "WET_3": {
+    "verdict": "no plan",
+    "cause": "link",
+    "steps": null,
+    "dfs_steps": null,
+    "expanded": 164,
+    "authored_formulas": 2,
+    "plan": null
+   },
+   "WET_4": {
+    "verdict": "no plan",
+    "cause": "two_values",
+    "steps": null,
+    "dfs_steps": null,
+    "expanded": 8,
+    "authored_formulas": 1,
+    "plan": null
+   }
+  },
+  "probe_ms": 0.0963,
+  "causes": {
+   "link": "a link the ontology could state but does not: a weight or a force component is a force, a distance is the size of a displacement, h = L sin theta, or the angle that the wording implies",
+   "component": "the formula needs a particular component of a weight on a slope, not the weight itself",
+   "two_values": "two values of one kind of quantity: initial and final, input and output, or one speed in two units"
+  },
+  "repair": {
+   "plans": {
+    "FC_3": [
+     "WeightFormula -> Weight",
+     "ForceComponentFormula -> ForceComponent"
+    ],
+    "PFV_3": [
+     "WeightFormula -> Weight",
+     "PowerVelocityFormula -> Power"
+    ],
+    "WAF_2": [
+     "WeightFormula -> Weight",
+     "FrictionForceFormula -> FrictionForce",
+     "FrictionWorkFormula -> DissipatedEnergy"
+    ],
+    "WAF_3": [
+     "WeightFormula -> Weight",
+     "FrictionForceFormula -> FrictionForce",
+     "FrictionWorkFormula -> DissipatedEnergy"
+    ],
+    "WAG_3": [
+     "HeightOnSlopeFormula -> Height",
+     "WorkAgainstGravityFormula -> Work"
+    ],
+    "WCF_1": [
+     "WorkFormula -> Work"
+    ],
+    "WCF_4": [
+     "WorkFormula -> Work"
+    ],
+    "WET_3": [
+     "KineticEnergyFormula -> KineticEnergy",
+     "WorkEnergyTheoremFormula -> Work",
+     "WorkFormula -> Displacement"
+    ]
+   },
+   "valid": [
+    "WAF_2",
+    "WAG_3",
+    "WCF_1",
+    "WCF_4",
+    "WET_3"
+   ],
+   "wrong": [
+    "FC_3",
+    "PFV_3",
+    "WAF_3"
+   ]
+  },
+  "counts": {
+   "items": 44,
+   "planned": 28,
+   "authored": 23,
+   "equivalent": 1,
+   "wrong": 4,
+   "no_plan": 16,
+   "by_cause": {
+    "link": 5,
+    "component": 3,
+    "two_values": 12
+   },
+   "multi_step": 12,
+   "multi_step_valid": 2,
+   "dfs_longer": [
+    "WET_2"
+   ],
+   "max_expanded": 164
   }
  }
 }
