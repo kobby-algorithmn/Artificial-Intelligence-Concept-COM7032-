@@ -2,16 +2,16 @@
 
 **An ontology-driven intelligent tutoring system for work, energy and power (introductory mechanics).**
 
-Coursework for **COM7032 Artificial Intelligence Concept**, MSc Computer Science, York St John University (London).
+Coursework for **COM7032M Artificial Intelligence Concept**, MSc Computer Science, York St John University (London).
 Author: Benjamin Opoku Anane.
 
 Everything the tutor knows about the subject is held in an OWL 2 DL ontology, `ontology/jouletutor.owl`,
 which opens and classifies in Protégé. The Python code contains procedures but no physics: lessons,
 problems, hints, misconceptions and free-body diagrams are all read from the ontology.
 
-The zip submitted with the report contains the runnable system (`app.py`, `jouletutor/`, `ontology/`) and its
-tests. The evaluation scripts and their results (`evaluation/`) and the figures used in the report (`docs/`)
-are in this repository.
+The zip submitted with the report contains the runnable system (`app.py`, `jouletutor/`, `ontology/`), its
+tests, and the evaluation scripts and their results (`evaluation/`); only the figures used in the report and
+the screen captures they were made from (`docs/figures/`) are left out of it.
 
 ## What it does
 
@@ -27,6 +27,8 @@ are in this repository.
   model is optional.
 * **Ontology explorer.** Competency questions, inferred knowledge, the learner model and a read-only SPARQL
   console.
+* **Appearance.** A Light / Night switch in the sidebar; the choice survives signing out and lasts until the
+  page is reloaded.
 
 | Knowledge base | |
 |---|---|
@@ -76,6 +78,8 @@ python evaluation/run_evaluation.py     # every measurement quoted in the report
 python evaluation/make_figures.py       # charts and diagrams, from the results and the ontology
 python evaluation/compose_protege_figures.py   # the Protégé figures, cut from the screen captures
 ```
+
+The two figure scripts also need `docs/figures/`, which is not in the submitted zip.
 
 The measurements were taken with Python 3.13, Owlready2 0.51 (bundled HermiT 1.3.8), OpenJDK 21,
 Streamlit 1.67.0, pandas 3.0.5, Altair 6.3.0, rdflib 7.6.0, NumPy 2.5.3, SciPy 1.18.1 and axe-core 4.14.0;
