@@ -67,12 +67,12 @@ CSS = """
 <style>
 .block-container {padding-top: 2.2rem; max-width: 1180px;}
 .jt-card {border: 1px solid #D5DEEA; border-radius: 12px; padding: 1.0rem 1.2rem; background: #FFFFFF; margin-bottom: .8rem;}
-.jt-card.accent {border-left: 6px solid #1D4ED8; background: #F5F8FF;}
+.jt-card.accent {border-left: 6px solid #C99A2E; background: #FBF7EC;}
 .jt-chip {display:inline-block; padding: .12rem .6rem; border-radius: 999px; font-size: .78rem; font-weight: 600; margin-right:.35rem;}
-.jt-chip.mastered {background:#DCFCE7; color:#14532D;} .jt-chip.open {background:#DBEAFE; color:#1E3A8A;}
-.jt-chip.locked {background:#E5E7EB; color:#374151;} .jt-chip.kind {background:#FEF3C7; color:#78350F;}
+.jt-chip.mastered {background:#DCFCE7; color:#14532D;} .jt-chip.open {background:#DBE4FF; color:#1E3A8A;}
+.jt-chip.locked {background:#E5E7EB; color:#374151;} .jt-chip.kind {background:#FDF1D6; color:#7A4E00;}
 .jt-stem {font-size: 1.08rem; line-height: 1.55;}
-.jt-small {color:#475569; font-size:.86rem;}
+.jt-small {color:#475569; font-size:.86rem;} section[data-testid='stSidebar'] h2 {border-bottom: 3px solid #E3B341; padding-bottom: .35rem;}
 /* symbols with subscripts inside a sentence are set at the size of the text; displayed equations keep theirs */
 .katex {font-size: 1em;} .katex-display > .katex {font-size: 1.21em;}
 /* a button label that does not fit wraps onto a second line instead of being cut short */
@@ -384,7 +384,7 @@ def page_pathway(kb, engine, policy, store) -> None:
 def knowledge_map(kb, policy, state, unlocked) -> str:
     style = {
         "mastered": 'fillcolor="#16A34A", fontcolor="white", color="#166534"',
-        "open": 'fillcolor="#DBEAFE", fontcolor="#1E3A8A", color="#1D4ED8", penwidth=2',
+        "open": 'fillcolor="#FDF1D6", fontcolor="#7A4E00", color="#C99A2E", penwidth=2',
         "locked": 'fillcolor="#F1F5F9", fontcolor="#475569", color="#94A3B8", style="rounded,filled,dashed"',
     }
     mark = {"mastered": "✓", "open": "●", "locked": "○"}
@@ -947,7 +947,7 @@ def page_progress(kb, policy, store) -> None:
             by_level["Level"] = by_level["level"].map(lambda v: f"Level {v}")
             st.altair_chart(
                 alt.Chart(by_level)
-                .mark_bar(color="#3B82F6", cornerRadiusEnd=3)
+                .mark_bar(color="#1E3A8A", cornerRadiusEnd=3)
                 .encode(
                     x=alt.X("Level:N", title=None, axis=alt.Axis(labelAngle=0)),
                     y=alt.Y(
@@ -1362,14 +1362,159 @@ def page_about(kb, store) -> None:
     ):
         store.delete_learner(s.code)
         kb.forget_learner(s.code)
-        for key in list(st.session_state.keys()):
-            del st.session_state[key]
+        clear_session()
         st.rerun()
+
+
+# --------------------------------------------------------------------------- sidebar: stored-energy gauge
+METER_CSS = """
+<style>
+.jt-meter {margin: .15rem 0 .9rem;}
+.jt-meter-head {display: flex; align-items: center; justify-content: space-between;
+  font-size: .8rem; font-weight: 600; color: #E8EDF7; margin-bottom: .35rem;}
+.jt-meter-head .jt-bolt {display: inline-flex; align-items: center; gap: .35rem;}
+.jt-meter-head .jt-full {color: #F2C94C;}
+.jt-battery {display: flex; align-items: center;}
+.jt-cells {flex: 1; display: flex; gap: 2px; height: 22px; padding: 3px; box-sizing: border-box;
+  border: 2px solid #E3B341; border-radius: 6px; background: #0B1730;}
+.jt-cell {flex: 1; border-radius: 2px; background: #24375F;}
+.jt-cell.on {background: linear-gradient(180deg, #F2C94C 0%, #D4A72C 100%);}
+.jt-terminal {width: 4px; height: 10px; margin-left: 1px; background: #E3B341; border-radius: 0 2px 2px 0;}
+.jt-meter-text {font-size: .8rem; color: #B8C3D9; margin-top: .35rem;}
+</style>
+"""
+# The colours above are drawn for the navy sidebar set in .streamlit/config.toml (navy and gold theme).
+BOLT = (
+    "<svg width='11' height='14' viewBox='0 0 11 14' aria-hidden='true' focusable='false'>"
+    "<path d='M7 0 0 8h4.4L3.3 14 11 5.6H6.6L8.2 0Z' fill='#F2C94C'/></svg>"
+)
+
+
+def energy_meter(mastered: int, total: int) -> str:
+    """Overall progress drawn as the charge of a battery: one cell per concept, charged once the concept is
+    mastered.  The battery itself is the progress bar for assistive technology; the visible text repeats it."""
+    cells = "".join(f"<span class='jt-cell{' on' if i < mastered else ''}'></span>" for i in range(total))
+    full = "<span class='jt-full'>Fully charged</span>" if mastered >= total else ""
+    text = f"{mastered} of {total} concepts mastered"
+    return (
+        METER_CSS
+        + "<div class='jt-meter'>"
+        + f"<div class='jt-meter-head' aria-hidden='true'><span class='jt-bolt'>{BOLT}Stored energy</span>{full}</div>"
+        + "<div class='jt-battery' role='progressbar' aria-label='Stored energy' aria-valuemin='0' "
+        + f"aria-valuemax='{total}' aria-valuenow='{mastered}' aria-valuetext='{text}' "
+        + "title='Each cell is one concept; it charges when you master the concept.'>"
+        + f"<div class='jt-cells'>{cells}</div><span class='jt-terminal'></span></div>"
+        + f"<div class='jt-meter-text' aria-hidden='true'>{text}</div></div>"
+    )
+
+
+# --------------------------------------------------------------------------- appearance: light and night
+# Streamlit cannot change its own theme from the script, so the night appearance is a stylesheet laid over the
+# light theme of .streamlit/config.toml.  Charts, data tables, code and diagrams are drawn by components whose
+# colours a stylesheet cannot reach; they keep their light colours and sit on light panels instead.
+APPEARANCES = ["Light", "Night"]
+APPEARANCE_ICONS = {"Light": ":material/light_mode:", "Night": ":material/dark_mode:"}
+NIGHT_CSS = """
+<style>
+/* page, header and the bar that holds the chat box */
+[data-testid="stApp"], [data-testid="stAppViewContainer"], [data-testid="stMain"], [data-testid="stHeader"],
+[data-testid="stBottom"], [data-testid="stBottom"] > div, [data-testid="stBottomBlockContainer"] {
+  background-color: #121418; color: #F2EFE6;}
+/* text */
+[data-testid="stMain"] h1, [data-testid="stMain"] h2, [data-testid="stMain"] h3, [data-testid="stMain"] h4,
+[data-testid="stMain"] h5, [data-testid="stMain"] h6, [data-testid="stMain"] [data-testid="stMarkdownContainer"],
+[data-testid="stMain"] [data-testid="stWidgetLabel"], [data-testid="stMain"] [data-testid="stWidgetLabel"] p,
+[data-testid="stMain"] label, [data-testid="stMain"] [data-testid="stMetricValue"] {color: #F2EFE6;}
+[data-testid="stMain"] [data-testid="stCaptionContainer"], [data-testid="stMain"] [data-testid="stCaptionContainer"] p,
+[data-testid="stMain"] [data-testid="stMetricLabel"], [data-testid="stMain"] [data-testid="stMetricLabel"] p {color: #B8B2A4;}
+[data-testid="stMain"] [data-testid="stCaptionContainer"] {opacity: 1;}
+[data-testid="stMain"] a {color: #F2C94C;}
+[data-testid="stMain"] hr {border-color: #2E333D; background-color: #2E333D;}
+[data-testid="stMain"] :not(pre) > code {background-color: #1C1F26; color: #F2C94C;}
+/* text boxes, drop-down lists and the chat box */
+[data-testid="stMain"] div:has(> input[type="text"]), [data-testid="stMain"] div:has(> input[type="number"]),
+[data-testid="stMain"] div:has(> textarea), [data-testid="stBottom"] div:has(> textarea),
+[data-testid="stBottom"] [data-testid="stChatInput"], [data-testid="stBottom"] [data-testid="stChatInput"] div {
+  background-color: #1C1F26 !important; border-color: #3A404C !important;}
+[data-testid="stMain"] input, [data-testid="stMain"] textarea, [data-testid="stBottom"] textarea {
+  color: #F2EFE6 !important; -webkit-text-fill-color: #F2EFE6; caret-color: #F2C94C;}
+[data-testid="stMain"] input::placeholder, [data-testid="stMain"] textarea::placeholder, [data-testid="stBottom"] textarea::placeholder {
+  color: #A8A294 !important; -webkit-text-fill-color: #A8A294;}
+.react-aria-Popover, [role="listbox"] {background-color: #1C1F26 !important;}
+[role="listbox"] [role="option"], [role="listbox"] [role="option"] * {color: #F2EFE6 !important;}
+[role="listbox"] [role="option"]:hover, [role="listbox"] [role="option"][data-focused="true"],
+[role="listbox"] [role="option"][aria-selected="true"] {background-color: #2A2F3A !important;}
+/* buttons: gold for the main action, dark for the rest */
+[data-testid="stMain"] button[data-testid^="stBaseButton-secondary"] {background-color: #1C1F26; color: #F2EFE6; border-color: #3A404C;}
+[data-testid="stMain"] button[data-testid^="stBaseButton-secondary"]:hover {border-color: #E3B341; color: #F2C94C;}
+[data-testid="stMain"] button[data-testid^="stBaseButton-primary"] {background-color: #E3B341; border-color: #E3B341; color: #121418;}
+[data-testid="stMain"] button[data-testid^="stBaseButton-primary"]:hover {background-color: #F2C94C; border-color: #F2C94C; color: #121418;}
+[data-testid="stMain"] button[data-testid^="stBaseButton-primary"] p {color: #121418;}
+[data-testid="stMain"] button:disabled, [data-testid="stMain"] button:disabled p {background-color: #16191E; color: #8F8A80; border-color: #2A2F3A;}
+/* radio buttons, check boxes and progress bars take the gold of the night actions */
+[data-testid="stMain"] label[data-baseweb="radio"]:has(input:checked) > div:first-child {background-color: #E3B341 !important;}
+[data-testid="stMain"] label[data-baseweb="radio"]:has(input:checked) > div:first-child > div {background-color: #121418 !important;}
+[data-testid="stMain"] label[data-baseweb="checkbox"]:has(input:checked) > span:first-child {
+  background-color: #E3B341 !important; border-color: #E3B341 !important;}
+[data-testid="stMain"] [data-testid="stProgressBarTrack"] {background-color: #2E333D !important;}
+[data-testid="stMain"] [data-testid="stProgressBarTrack"] > div {background-color: #E3B341 !important;}
+/* panels: expanders, bordered boxes, forms, chat messages, tabs */
+[data-testid="stMain"] [data-testid="stExpander"] details {background-color: #181B21; border-color: #2E333D;}
+[data-testid="stMain"] [data-testid="stExpander"] summary:hover, [data-testid="stMain"] [data-testid="stExpander"] summary:hover p {color: #F2C94C;}
+[data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"], [data-testid="stMain"] [data-testid="stForm"] {border-color: #2E333D;}
+[data-testid="stMain"] [data-testid="stChatMessage"] {background-color: #181B21;}
+[data-testid="stMain"] [data-baseweb="tab"] {color: #B8B2A4;}
+[data-testid="stMain"] [data-baseweb="tab"][aria-selected="true"], [data-testid="stMain"] [data-baseweb="tab"][aria-selected="true"] p {color: #F2C94C;}
+[data-testid="stMain"] [data-baseweb="tab-highlight"] {background-color: #E3B341;}
+[data-testid="stMain"] [data-baseweb="tab-border"] {background-color: #2E333D;}
+/* messages: dark tints with light text */
+[data-testid="stMain"] [data-testid="stAlertContainer"]:has([data-testid="stAlertContentSuccess"]) {background-color: #123321;}
+[data-testid="stMain"] [data-testid="stAlertContainer"]:has([data-testid="stAlertContentInfo"]) {background-color: #172554;}
+[data-testid="stMain"] [data-testid="stAlertContainer"]:has([data-testid="stAlertContentWarning"]) {background-color: #3A2F0B;}
+[data-testid="stMain"] [data-testid="stAlertContainer"]:has([data-testid="stAlertContentError"]) {background-color: #3B1A1D;}
+[data-testid="stMain"] [data-testid="stAlertContainer"]:has([data-testid="stAlertContentSuccess"]) * {color: #86EFAC;}
+[data-testid="stMain"] [data-testid="stAlertContainer"]:has([data-testid="stAlertContentInfo"]) * {color: #BFDBFE;}
+[data-testid="stMain"] [data-testid="stAlertContainer"]:has([data-testid="stAlertContentWarning"]) * {color: #FCD34D;}
+[data-testid="stMain"] [data-testid="stAlertContainer"]:has([data-testid="stAlertContentError"]) * {color: #FCA5A5;}
+/* simple tables */
+[data-testid="stMain"] [data-testid="stTable"] th, [data-testid="stMain"] [data-testid="stTable"] td {
+  color: #F2EFE6; border-color: #2E333D; background-color: transparent;}
+/* light panels for what a stylesheet cannot recolour */
+[data-testid="stMain"] [data-testid="stVegaLiteChart"], [data-testid="stMain"] [data-testid="stGraphVizChart"],
+[data-testid="stMain"] [data-testid="stDataFrame"], [data-testid="stMain"] .jt-diagram {
+  background-color: #FFFFFF; border-radius: 10px; padding: .5rem;}
+[data-testid="stMain"] [data-testid="stCode"] pre {background-color: #F6F7F9 !important;}
+/* the tutor's own elements */
+.jt-card {background: #181B21; border-color: #2E333D;}
+.jt-card.accent {border-left-color: #E3B341; background: #1F1B10;}
+.jt-chip.mastered {background: #123321; color: #86EFAC;} .jt-chip.open {background: #1E2A4A; color: #BFDBFE;}
+.jt-chip.locked {background: #2A2F3A; color: #CBD5E1;} .jt-chip.kind {background: #3A2F0B; color: #FCD34D;}
+.jt-small {color: #B8B2A4;}
+</style>
+"""
+
+
+def set_appearance() -> None:
+    """Keep the switch on one of its two modes: clicking the selected mode again would otherwise clear it."""
+    s = S()
+    if s.appearance_pick is None:
+        s.appearance_pick = s.get("appearance", APPEARANCES[0])
+    s.appearance = s.appearance_pick
+
+
+def clear_session() -> None:
+    """Forget everything about the session (sign-out, deletion) except the chosen appearance."""
+    appearance = st.session_state.get("appearance", APPEARANCES[0])
+    for key in list(st.session_state.keys()):
+        del st.session_state[key]
+    st.session_state.appearance = appearance
 
 
 # --------------------------------------------------------------------------- main
 def main() -> None:
     st.markdown(CSS, unsafe_allow_html=True)
+    if S().get("appearance") == "Night":
+        st.markdown(NIGHT_CSS, unsafe_allow_html=True)
     try:
         kb, engine, policy, store = core()
     except Exception as exc:  # a missing or broken ontology must give a clear message
@@ -1387,10 +1532,7 @@ def main() -> None:
             + (" (simulated demonstration learner)" if s.code == DEMO_CODE else "")
         )
         prog = policy.progress(s.state)
-        st.progress(
-            prog["mastered"] / prog["total"],
-            text=f"{prog['mastered']} of {prog['total']} concepts mastered",
-        )
+        st.markdown(energy_meter(prog["mastered"], prog["total"]), unsafe_allow_html=True)
         if s.get("goto") or "nav" not in s:  # apply a pending navigation before the radio is drawn
             s.nav = s.get("goto") or s.page
             s.goto = None
@@ -1403,11 +1545,21 @@ def main() -> None:
         )
         s.page = s.nav
         st.divider()
+        if "appearance_pick" not in s:
+            s.appearance_pick = s.get("appearance", APPEARANCES[0])
+        st.segmented_control(
+            "Appearance",
+            APPEARANCES,
+            key="appearance_pick",
+            on_change=set_appearance,
+            format_func=lambda m: f"{APPEARANCE_ICONS[m]} {m}",
+            width="stretch",
+            help="Night is a dark appearance for low light. Charts, tables and diagrams keep light panels.",
+        )
         st.caption(f"Ontology: {kb.metrics['source']}")
         st.caption("Tutor chat: " + ("AI model" if s.llm.live else "offline"))
         if st.button("Sign out", icon=":material/logout:"):
-            for key in list(st.session_state.keys()):
-                del st.session_state[key]
+            clear_session()
             st.rerun()
 
     page = s.page

@@ -1,10 +1,19 @@
+# Navy and gold: navy actions on white pages, a navy sidebar with gold highlights.
 [theme]
 base = "light"
-primaryColor = "#1D4ED8"
+primaryColor = "#1E3A8A"
 backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#F1F5FB"
-textColor = "#0F172A"
+secondaryBackgroundColor = "#F3F5FA"
+textColor = "#0B1530"
+linkColor = "#1E40AF"
 font = "sans serif"
+
+[theme.sidebar]
+backgroundColor = "#0F1E3D"
+secondaryBackgroundColor = "#1B2B4F"
+textColor = "#E8EDF7"
+primaryColor = "#E3B341"
+borderColor = "#33456E"
 
 [server]
 headless = true

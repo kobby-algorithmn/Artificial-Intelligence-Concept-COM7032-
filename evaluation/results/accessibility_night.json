@@ -1,0 +1,62 @@
+{
+ "axe_version": "4.14.0",
+ "rule_set": "WCAG 2.0/2.1/2.2 level A and AA",
+ "appearance": "night",
+ "pages": [
+  {
+   "page": "Sign-in",
+   "violations": [],
+   "passes": 21,
+   "incomplete": 0
+  },
+  {
+   "page": "My pathway",
+   "violations": [],
+   "passes": 29,
+   "incomplete": 1
+  },
+  {
+   "page": "Learn",
+   "violations": [],
+   "passes": 33,
+   "incomplete": 1
+  },
+  {
+   "page": "Practise",
+   "violations": [],
+   "passes": 27,
+   "incomplete": 0
+  },
+  {
+   "page": "Progress",
+   "violations": [],
+   "passes": 31,
+   "incomplete": 1
+  },
+  {
+   "page": "Ask the tutor",
+   "violations": [],
+   "passes": 28,
+   "incomplete": 0
+  },
+  {
+   "page": "Ontology explorer",
+   "violations": [],
+   "passes": 32,
+   "incomplete": 1
+  },
+  {
+   "page": "About and privacy",
+   "violations": [],
+   "passes": 29,
+   "incomplete": 0
+  },
+  {
+   "page": "Practise, diagram open",
+   "violations": [],
+   "passes": 30,
+   "incomplete": 1
+  }
+ ],
+ "by_rule": {}
+}

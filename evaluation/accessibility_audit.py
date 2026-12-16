@@ -4,6 +4,10 @@
     streamlit run app.py --server.port 8765 --server.headless true &
     JOULETUTOR_DATA=/some/empty/folder python evaluation/seed_learner.py   # the learner 'alex'
     python evaluation/accessibility_audit.py http://localhost:8765 path/to/node_modules/axe-core/axe.min.js
+    python evaluation/accessibility_audit.py http://localhost:8765 path/to/axe.min.js --night   # night appearance
+
+With --night the same views are audited after choosing Night in the sidebar's Appearance switch, and the
+results go to results/accessibility_night.json.
 
 An automated checker finds only the subset of accessibility problems that can be
 detected by rule (for example missing labels and low contrast); it does not
@@ -19,7 +23,8 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 URL, AXE = sys.argv[1], Path(sys.argv[2])
-OUT = Path(__file__).resolve().parent / "results" / "accessibility.json"
+NIGHT = "--night" in sys.argv[3:]
+OUT = Path(__file__).resolve().parent / "results" / ("accessibility_night.json" if NIGHT else "accessibility.json")
 PAGES = [
     "My pathway",
     "Learn",
@@ -53,9 +58,13 @@ def main() -> None:
         page = browser.new_page(viewport={"width": 1440, "height": 900})
         page.goto(URL, wait_until="networkidle")
         page.wait_for_timeout(2500)
-        results = [audit(page, "Sign-in")]
+        results = [] if NIGHT else [audit(page, "Sign-in")]
         page.get_by_role("button", name="Explore with a demonstration learner").click()
         page.wait_for_timeout(6000)
+        if NIGHT:  # the choice is kept after signing out, so the sign-in page is audited in night too
+            sidebar = page.locator("section[data-testid='stSidebar']")
+            sidebar.get_by_role("radio", name="Night", exact=True).click()
+            page.wait_for_timeout(2200)
         for name in PAGES:
             page.locator("section[data-testid='stSidebar'] label").filter(has_text=name).click()
             page.wait_for_timeout(2200)
@@ -63,6 +72,8 @@ def main() -> None:
         # a problem with its free-body diagram open (learner 'alex' starts on a work problem)
         page.get_by_role("button", name="Sign out").click()
         page.wait_for_timeout(1500)
+        if NIGHT:
+            results.insert(0, audit(page, "Sign-in"))
         page.get_by_role("textbox", name="Choose a nickname").fill("alex")
         page.get_by_role("button", name="Start learning").click()
         page.wait_for_timeout(2500)
@@ -90,6 +101,7 @@ def main() -> None:
             dict(
                 axe_version=version,
                 rule_set="WCAG 2.0/2.1/2.2 level A and AA",
+                **({"appearance": "night"} if NIGHT else {}),
                 pages=results,
                 by_rule=by_rule,
             ),
